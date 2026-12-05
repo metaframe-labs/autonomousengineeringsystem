@@ -8,3 +8,4 @@ apps/studio/src-tauri/target/
 .env
 .env.*
 *.env
+.byok-config.json

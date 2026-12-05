@@ -1,4 +1,8 @@
 # MetaFrame Autonomous Engineering System
+
+> **Archived: this project is no longer maintained.**
+>
+> **Security warning: do not run the Studio server (`apps/studio/server`) as it is.** It runs shell commands sent to `/api/terminal/exec`, reads and deletes files through `/api/file`, has no authentication, allows requests from any origin, and does not restrict itself to `127.0.0.1`. While it is running, other machines on your network or a web page you visit could run commands on your computer.
 ### Unified Codebase Intelligence, AST Knowledge Graph & Closed-Loop Agentic Architecture
 
 [![Runtime: Bun](https://img.shields.io/badge/Runtime-Bun%201.3+-F472B6?style=flat-square&logo=bun)](https://bun.sh)
