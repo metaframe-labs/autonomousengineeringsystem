@@ -183,7 +183,7 @@ export class ModelResilienceLayer {
         metric.rateLimitHits++;
         metric.cooldownUntil = now + 25000; // 25s cooldown for Groq rate limits
         metric.state = "CIRCUIT_OPEN";
-        console.warn(`[ModelResilience] ⚡ Circuit breaker OPEN for ${tier} (cooldown 25s)`);
+        console.warn(`[ModelResilience] [WARN] Circuit breaker OPEN for ${tier} (cooldown 25s)`);
       } else {
         metric.state = metric.failedRequests > 2 ? "CIRCUIT_OPEN" : "DEGRADED";
       }

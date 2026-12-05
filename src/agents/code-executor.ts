@@ -74,7 +74,7 @@ export class CodeExecutorAgent {
           if (existsSync(fullPath)) {
             originalCode = readFileSync(fullPath, "utf-8");
             unlinkSync(fullPath);
-            console.log(`  \x1b[33m✔ Deleted file: ${step.targetFile}\x1b[0m`);
+            console.log(`  \x1b[33m[OK] Deleted file: ${step.targetFile}\x1b[0m`);
           }
           results.push({
             step,
@@ -127,7 +127,7 @@ export class CodeExecutorAgent {
 
         writeFileSync(fullPath, generatedCode, "utf-8");
         const diffSummary = SurgicalPatchEngine.calculateLineDiff(existingContent, generatedCode);
-        console.log(`  \x1b[32m✔ Written to disk:\x1b[0m ${step.targetFile} (${generatedCode.length} bytes, +${diffSummary.additions}/-${diffSummary.deletions} lines)`);
+        console.log(`  \x1b[32m[OK] Written to disk:\x1b[0m ${step.targetFile} (${generatedCode.length} bytes, +${diffSummary.additions}/-${diffSummary.deletions} lines)`);
 
         results.push({
           step,
@@ -155,7 +155,7 @@ export class CodeExecutorAgent {
         });
       } catch (err: any) {
         const errMsg = `Failed step ${step.order} (${step.targetFile}): ${err.message}`;
-        console.error(`  \x1b[31m✖ ${errMsg}\x1b[0m`);
+        console.error(`  \x1b[31m[FAIL] ${errMsg}\x1b[0m`);
         errors.push(errMsg);
         results.push({
           step,

@@ -68,7 +68,7 @@ async function main() {
       if (result.execution) {
         console.log(`\n\x1b[36mExecuted Files (${result.execution.executedSteps.length}):\x1b[0m`);
         result.execution.executedSteps.forEach((s) => {
-          const icon = s.success ? "\x1b[32m✔\x1b[0m" : "\x1b[31m✖\x1b[0m";
+          const icon = s.success ? "\x1b[32m[OK]\x1b[0m" : "\x1b[31m[FAIL]\x1b[0m";
           console.log(`  ${icon} ${s.filePath} (${s.codeLength} chars)`);
         });
       }
@@ -98,7 +98,7 @@ async function main() {
       if (result.execution) {
         console.log(`\n\x1b[36mAutonomous Code Generation Results (${result.execution.executedSteps.length}):\x1b[0m`);
         result.execution.executedSteps.forEach((s) => {
-          const icon = s.success ? "\x1b[32m✔\x1b[0m" : "\x1b[31m✖\x1b[0m";
+          const icon = s.success ? "\x1b[32m[OK]\x1b[0m" : "\x1b[31m[FAIL]\x1b[0m";
           console.log(`  ${icon} ${s.filePath} (${s.codeLength} chars)`);
         });
       }
@@ -111,10 +111,10 @@ async function main() {
       const report = gateRunner.runAllGates(targetPath);
 
       report.gates.forEach((g) => {
-        const icon = g.passed ? "\x1b[32m✔ PASS\x1b[0m" : "\x1b[31m✖ FAIL\x1b[0m";
+        const icon = g.passed ? "\x1b[32m[OK] PASS\x1b[0m" : "\x1b[31m[FAIL] FAIL\x1b[0m";
         console.log(`  ${icon} ${g.gateName} (${g.durationMs}ms)`);
         if (g.warnings.length > 0) {
-          g.warnings.forEach((w) => console.log(`      \x1b[33m⚠ ${w}\x1b[0m`));
+          g.warnings.forEach((w) => console.log(`      \x1b[33m[WARN] ${w}\x1b[0m`));
         }
         if (g.errors.length > 0) {
           g.errors.slice(0, 5).forEach((e) => console.log(`      \x1b[31m${e}\x1b[0m`));
@@ -170,7 +170,7 @@ async function main() {
     case "index": {
       console.log(`\x1b[36m[AST Knowledge Graph Indexing for: ${targetRepo}]\x1b[0m`);
       const res = astBridge.indexGraph();
-      console.log(`\n\x1b[32m✔ Knowledge Graph generated successfully in ${res.durationMs}ms!\x1b[0m`);
+      console.log(`\n\x1b[32m[OK] Knowledge Graph generated successfully in ${res.durationMs}ms!\x1b[0m`);
       console.log(`  • Indexed Files (Nodes): \x1b[1m${res.nodeCount}\x1b[0m`);
       console.log(`  • Dependency Edges:      \x1b[1m${res.edgeCount}\x1b[0m`);
       console.log(`  • Target File:           \x1b[36m${res.outputPath}\x1b[0m`);
@@ -193,7 +193,7 @@ async function main() {
       console.log(`\n\x1b[34m[6-Gate Health Check]\x1b[0m`);
       const report = gateRunner.runAllGates();
       report.gates.forEach((g) => {
-        const icon = g.passed ? "\x1b[32m✔ PASS\x1b[0m" : "\x1b[31m✖ FAIL\x1b[0m";
+        const icon = g.passed ? "\x1b[32m[OK] PASS\x1b[0m" : "\x1b[31m[FAIL] FAIL\x1b[0m";
         console.log(`  ${icon} ${g.gateName} (${g.durationMs}ms)`);
       });
       break;

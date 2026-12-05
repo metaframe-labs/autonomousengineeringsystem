@@ -176,8 +176,8 @@ export class LeadOrchestrator {
       onProgress?.({ type: "agent_token", agent: "Orion", phase: 2, token });
     });
     this.store.savePRD(prd);
-    console.log(`\x1b[32m  ✔ Generated ${prd.id}: "${prd.title}"\x1b[0m`);
-    onProgress?.({ type: "agent_activity", agent: "Orion", text: `✔ PRD onaylandı: "${prd.title}" (${prd.userStories?.length || 0} kullanıcı hikayesi, ${prd.functionalRequirements?.length || 0} gereksinim)` });
+    console.log(`\x1b[32m  [OK] Generated ${prd.id}: "${prd.title}"\x1b[0m`);
+    onProgress?.({ type: "agent_activity", agent: "Orion", text: `[OK] PRD onaylandı: "${prd.title}" (${prd.userStories?.length || 0} kullanıcı hikayesi, ${prd.functionalRequirements?.length || 0} gereksinim)` });
     onProgress?.({ type: "prd_complete", prd });
 
     // 3. Solutions Architecture
@@ -188,8 +188,8 @@ export class LeadOrchestrator {
       onProgress?.({ type: "agent_token", agent: "Daedalus", phase: 3, token });
     });
     this.store.saveADR(adr);
-    console.log(`\x1b[32m  ✔ Generated ${adr.id}: "${adr.title}" (Risk: ${adr.blastRadiusRisk})\x1b[0m`);
-    onProgress?.({ type: "agent_activity", agent: "Daedalus", text: `✔ Mimari karar kabul edildi: "${adr.title}" [Risk: ${adr.blastRadiusRisk}]` });
+    console.log(`\x1b[32m  [OK] Generated ${adr.id}: "${adr.title}" (Risk: ${adr.blastRadiusRisk})\x1b[0m`);
+    onProgress?.({ type: "agent_activity", agent: "Daedalus", text: `[OK] Mimari karar kabul edildi: "${adr.title}" [Risk: ${adr.blastRadiusRisk}]` });
     onProgress?.({ type: "adr_complete", adr });
 
     // 4. Implementation Planning
@@ -200,8 +200,8 @@ export class LeadOrchestrator {
       onProgress?.({ type: "agent_token", agent: "Vulcan", phase: 4, token });
     });
     this.store.savePlan(plan);
-    console.log(`\x1b[32m  ✔ Generated ${plan.id} (${plan.steps.length} steps planned)\x1b[0m`);
-    onProgress?.({ type: "agent_activity", agent: "Vulcan", text: `✔ Uygulama Planı hazır: ${plan.steps?.length || 0} atomik görev yapılandırıldı.` });
+    console.log(`\x1b[32m  [OK] Generated ${plan.id} (${plan.steps.length} steps planned)\x1b[0m`);
+    onProgress?.({ type: "agent_activity", agent: "Vulcan", text: `[OK] Uygulama Planı hazır: ${plan.steps?.length || 0} atomik görev yapılandırıldı.` });
     onProgress?.({ type: "plan_complete", plan });
 
     let execution: PlanExecutionSummary | undefined;
@@ -227,10 +227,10 @@ export class LeadOrchestrator {
       );
 
       if (execution.overallSuccess) {
-        console.log(`\x1b[32m  ✔ All ${execution.executedSteps.length} files generated and written to disk!\x1b[0m`);
+        console.log(`\x1b[32m  [OK] All ${execution.executedSteps.length} files generated and written to disk!\x1b[0m`);
         onProgress?.({ type: "code_complete", execution });
       } else {
-        console.warn(`\x1b[33m  ⚠ Code execution finished with ${execution.errors.length} error(s).\x1b[0m`);
+        console.warn(`\x1b[33m  [WARN] Code execution finished with ${execution.errors.length} error(s).\x1b[0m`);
         onProgress?.({ type: "code_error", errors: execution.errors });
       }
     }
@@ -243,12 +243,12 @@ export class LeadOrchestrator {
     let report = this.gateRunner.runAllGates(primaryTarget);
 
     report.gates.forEach((g) => {
-      const statusIcon = g.passed ? "\x1b[32m✔ PASS\x1b[0m" : "\x1b[31m✖ FAIL\x1b[0m";
+      const statusIcon = g.passed ? "\x1b[32m[OK] PASS\x1b[0m" : "\x1b[31m[FAIL] FAIL\x1b[0m";
       console.log(`  ${statusIcon} ${g.gateName} (${g.durationMs}ms)`);
       onProgress?.({
         type: "agent_activity",
         agent: "Aegis",
-        text: `Kapı [${g.gateName}]: ${g.passed ? "✔ GEÇTİ" : `✖ İHLAL (${g.errors.length} hata)`} (${g.durationMs}ms)`,
+        text: `Kapı [${g.gateName}]: ${g.passed ? "[OK] GEÇTİ" : `[FAIL] İHLAL (${g.errors.length} hata)`} (${g.durationMs}ms)`,
       });
       onProgress?.({ type: "gate_result", gate: g });
     });
@@ -265,7 +265,7 @@ export class LeadOrchestrator {
       const baselineErrorsCount = initialFailingGates.reduce((sum, g) => sum + g.errors.length, 0);
 
       if (initialFailingGates.length > 0) {
-        console.log(`\n\x1b[33m[Self-Healing Loop]\x1b[0m ⚠ Başlangıç Teşhisi: ${initialFailingGates.length} kapı ihlali (Baseline: ${baselineErrorsCount} hata) tespit edildi.`);
+        console.log(`\n\x1b[33m[Self-Healing Loop]\x1b[0m [WARN] Başlangıç Teşhisi: ${initialFailingGates.length} kapı ihlali (Baseline: ${baselineErrorsCount} hata) tespit edildi.`);
         onProgress?.({
           type: "self_heal_start",
           failingGates: initialFailingGates.map((g) => g.gateName),
@@ -313,11 +313,11 @@ export class LeadOrchestrator {
           const targetFileList = Array.from(iterationFailingFiles);
 
           if (targetFileList.length === 0) {
-            console.warn(`\x1b[33m[Iterative Loop]\x1b[0m ⚠ Hata dosya kaynağı AST üzerinde izole edilemedi (Altyapı/Süre aşımı). İterasyon durduruldu.`);
+            console.warn(`\x1b[33m[Iterative Loop]\x1b[0m [WARN] Hata dosya kaynağı AST üzerinde izole edilemedi (Altyapı/Süre aşımı). İterasyon durduruldu.`);
             onProgress?.({
               type: "agent_activity",
               agent: "Healer",
-              text: `⚠ [İterasyon ${iteration}] Hata kaynağı dosya izole edilemedi. Gereksiz dosya müdahalesi engellendi.`,
+              text: `[WARN] [İterasyon ${iteration}] Hata kaynağı dosya izole edilemedi. Gereksiz dosya müdahalesi engellendi.`,
             });
             break;
           }
@@ -345,13 +345,13 @@ export class LeadOrchestrator {
               onProgress?.({
                 type: "agent_activity",
                 agent: "Healer",
-                text: `✖ [Patch Integrity Monitor] ${fileToHeal} yaması reddedildi: ${healResult.integrity.violations.join(" | ")}`,
+                text: `[FAIL] [Patch Integrity Monitor] ${fileToHeal} yaması reddedildi: ${healResult.integrity.violations.join(" | ")}`,
               });
             } else if (healResult.behavioral && !healResult.behavioral.passed) {
               onProgress?.({
                 type: "agent_activity",
                 agent: "Healer",
-                text: `✖ [Behavioral Integrity Engine] ${fileToHeal} yaması reddedildi: ${healResult.behavioral.summary}`,
+                text: `[FAIL] [Behavioral Integrity Engine] ${fileToHeal} yaması reddedildi: ${healResult.behavioral.summary}`,
               });
             }
           }
@@ -375,12 +375,12 @@ export class LeadOrchestrator {
           const stepDelta = retestErrorsCount - currentErrorsCount;
 
           retestReport.gates.forEach((g) => {
-            const statusIcon = g.passed ? "\x1b[32m✔ PASS\x1b[0m" : "\x1b[31m✖ FAIL\x1b[0m";
+            const statusIcon = g.passed ? "\x1b[32m[OK] PASS\x1b[0m" : "\x1b[31m[FAIL] FAIL\x1b[0m";
             console.log(`  ${statusIcon} [İterasyon ${iteration}] ${g.gateName} (${g.durationMs}ms)`);
             onProgress?.({
               type: "agent_activity",
               agent: "Aegis",
-              text: `[İterasyon ${iteration}] Doğrulama [${g.gateName}]: ${g.passed ? "✔ GEÇTİ" : `✖ BAŞARISIZ (${g.errors.length} hata)`}`,
+              text: `[İterasyon ${iteration}] Doğrulama [${g.gateName}]: ${g.passed ? "[OK] GEÇTİ" : `[FAIL] BAŞARISIZ (${g.errors.length} hata)`}`,
             });
             onProgress?.({ type: "gate_result", gate: g, isRetest: true });
           });
@@ -388,7 +388,7 @@ export class LeadOrchestrator {
           // 5. Regression Guard Check
           if (stepDelta > 0) {
             // REGRESSION: Errors increased during this step!
-            console.warn(`\x1b[31m[Regression Guard] ⚠ İterasyon ${iteration}'de hata sayısı arttı! (${currentErrorsCount} → ${retestErrorsCount}, Delta: +${stepDelta})\x1b[0m`);
+            console.warn(`\x1b[31m[Regression Guard] [WARN] İterasyon ${iteration}'de hata sayısı arttı! (${currentErrorsCount} → ${retestErrorsCount}, Delta: +${stepDelta})\x1b[0m`);
             console.warn(`\x1b[35m[Regression Guard] ↩ Otomatik Rollback devrede...\x1b[0m`);
 
             for (const [f, snap] of iterationSnapshots.entries()) {
@@ -421,7 +421,7 @@ export class LeadOrchestrator {
             onProgress?.({
               type: "agent_activity",
               agent: "Healer",
-              text: `⚠ [Regression Guard] İterasyon ${iteration}'de hata sayısı arttığı için yama geri alındı (Rollback). Güven Skoru: %0. Mimar veya Debugger Modu'na eskalasyon öneriliyor.`,
+              text: `[WARN] [Regression Guard] İterasyon ${iteration}'de hata sayısı arttığı için yama geri alındı (Rollback). Güven Skoru: %0. Mimar veya Debugger Modu'na eskalasyon öneriliyor.`,
             });
             break;
           }
@@ -456,11 +456,11 @@ export class LeadOrchestrator {
               recoveryStatus: "VERIFIED_RECOVERY",
             };
 
-            console.log(`\x1b[32m✔ [Verified Recovery] ${iteration}. iterasyonda tüm kapılar temizlendi! Repair Confidence: %100\x1b[0m`);
+            console.log(`\x1b[32m[OK] [Verified Recovery] ${iteration}. iterasyonda tüm kapılar temizlendi! Repair Confidence: %100\x1b[0m`);
             onProgress?.({
               type: "agent_activity",
               agent: "Healer",
-              text: `✔ [Verified Recovery] ${iteration}. iterasyonda 0 hata ile onarım tamamlandı! Repair Confidence: %100 (${breakdown.formulaDescription})`,
+              text: `[OK] [Verified Recovery] ${iteration}. iterasyonda 0 hata ile onarım tamamlandı! Repair Confidence: %100 (${breakdown.formulaDescription})`,
             });
             onProgress?.({ type: "self_heal_success", message: `Cerrahi yama ${iteration}. iterasyonda başarıyla doğrulandı, tüm kapılar temiz!` });
             break;
@@ -476,11 +476,11 @@ export class LeadOrchestrator {
               false
             );
 
-            console.log(`\x1b[32m✔ [Iterative Convergence]\x1b[0m İterasyon ${iteration} başarılı: Hata sayısı ${currentErrorsCount} → ${retestErrorsCount} oldu [Delta: ${stepDelta}, Güven: %${score}].`);
+            console.log(`\x1b[32m[OK] [Iterative Convergence]\x1b[0m İterasyon ${iteration} başarılı: Hata sayısı ${currentErrorsCount} → ${retestErrorsCount} oldu [Delta: ${stepDelta}, Güven: %${score}].`);
             onProgress?.({
               type: "agent_activity",
               agent: "Healer",
-              text: `✔ İterasyon ${iteration} başarılı: Hatalar ${currentErrorsCount} → ${retestErrorsCount} seviyesine indi [Delta: ${stepDelta}]. Güven: %${score} (${breakdown.formulaDescription}). Kalan ${retestErrorsCount} hata için ${iteration + 1}. iterasyon başlatılıyor...`,
+              text: `[OK] İterasyon ${iteration} başarılı: Hatalar ${currentErrorsCount} → ${retestErrorsCount} seviyesine indi [Delta: ${stepDelta}]. Güven: %${score} (${breakdown.formulaDescription}). Kalan ${retestErrorsCount} hata için ${iteration + 1}. iterasyon başlatılıyor...`,
             });
           } else {
             // stepDelta === 0: Stagnation
@@ -488,7 +488,7 @@ export class LeadOrchestrator {
             onProgress?.({
               type: "agent_activity",
               agent: "Healer",
-              text: `⚠ İterasyon ${iteration}: Kalan ${retestErrorsCount} hata bu aşamada giderilemedi. Döngü kilitlenmesini önlemek için durduruldu.`,
+              text: `[WARN] İterasyon ${iteration}: Kalan ${retestErrorsCount} hata bu aşamada giderilemedi. Döngü kilitlenmesini önlemek için durduruldu.`,
             });
             break;
           }
@@ -532,7 +532,7 @@ export class LeadOrchestrator {
       onProgress?.({
         type: "agent_activity",
         agent: "Aegis",
-        text: "✔ Tüm kalite kapıları ilk denemede 0 hata ile eksiksiz onaylandı!",
+        text: "[OK] Tüm kalite kapıları ilk denemede 0 hata ile eksiksiz onaylandı!",
       });
     }
 

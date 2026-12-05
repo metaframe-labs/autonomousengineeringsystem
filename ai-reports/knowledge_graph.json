@@ -1,6 +1,829 @@
 {
-  "generatedAt": 1792363563904,
+  "generatedAt": 1795104273626,
   "nodes": {
+    "apps/studio/server/index.ts": {
+      "file": "apps/studio/server/index.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 1236,
+        "jsx": false,
+        "imports": 12,
+        "exports": 2,
+        "functions": 14,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "path, fs, child_process kullanarak parseTargetArg, detectComponentNameFromCode, resolveComponentFileFromPrompt iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "path",
+          "fs",
+          "child_process",
+          "src/intelligence/ast-bridge.ts",
+          "src/intelligence/indexer.ts",
+          "src/intelligence/transactional-workspace.ts",
+          "src/gates/gate-runner.ts",
+          "src/agents/orchestrator.ts",
+          "src/llm/client.ts",
+          "src/intelligence/surgical-patch.ts",
+          "src/intelligence/code-integrator.ts",
+          "src/intelligence/ast-path-resolver.ts"
+        ],
+        "calls": [
+          "slice",
+          "resolve",
+          "parseTargetArg",
+          "recoverCrash",
+          "log",
+          "join",
+          "existsSync",
+          "readFileSync",
+          "split",
+          "trim",
+          "startsWith",
+          "includes",
+          "indexOf",
+          "match",
+          "toLowerCase",
+          "toUpperCase",
+          "charAt",
+          "stringify",
+          "readdirSync",
+          "has",
+          "replace",
+          "relative",
+          "isDirectory",
+          "push",
+          "getFileTree",
+          "sort",
+          "localeCompare",
+          "serve",
+          "json",
+          "hasKnowledgeGraph",
+          "get",
+          "getSourceFiles",
+          "normalizeImports",
+          "integrate",
+          "executeTransaction",
+          "runAllGates",
+          "getJournal",
+          "undoTransaction",
+          "redoTransaction",
+          "generate",
+          "getImpact",
+          "queryTool",
+          "isArray",
+          "parse",
+          "enqueue",
+          "encode",
+          "now",
+          "setInterval",
+          "send",
+          "resolveComponentFileFromPrompt",
+          "pop",
+          "test",
+          "clearTimeout",
+          "chatStream",
+          "flushVibeBatch",
+          "setTimeout",
+          "hasPlaceholders",
+          "calculateLineDiff",
+          "detectComponentNameFromCode",
+          "warn",
+          "mkdirSync",
+          "basename",
+          "extname",
+          "lastIndexOf",
+          "round",
+          "clearInterval",
+          "close",
+          "concat",
+          "keys",
+          "add",
+          "filter",
+          "findRelevantSourceFiles",
+          "map",
+          "flushBatch",
+          "find",
+          "sendRaw",
+          "flushCodeTokens",
+          "flushAgentTokens",
+          "flushAll",
+          "executeWorkflow",
+          "sendEvent",
+          "statSync",
+          "exec",
+          "resolvePromise",
+          "file"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "parseTargetArg",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "detectComponentNameFromCode",
+          "type": "function",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "resolveComponentFileFromPrompt",
+          "type": "function",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "json",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getFileTree",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "send",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flushVibeBatch",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "send",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flushBatch",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "sendRaw",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flushCodeTokens",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flushAgentTokens",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flushAll",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "sendEvent",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "apps/studio/src/App.tsx": {
+      "file": "apps/studio/src/App.tsx",
+      "objective": {
+        "language": "TypeScript (TSX)",
+        "lines": 3957,
+        "jsx": true,
+        "imports": 7,
+        "exports": 3,
+        "functions": 51,
+        "hooks": 0,
+        "components": 2,
+        "framework": "React",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "detectComponentNameFromCode, MarkdownRenderer, handleClick arayüz bileşenini (React) render eden UI modülü."
+      },
+      "graph": {
+        "dependencies": [
+          "react",
+          "@monaco-editor/react",
+          "marked",
+          "highlight.js",
+          "highlight.js/styles/tokyo-night-dark.min.css",
+          "lucide-react",
+          "apps/studio/src/App.css"
+        ],
+        "calls": [
+          "match",
+          "getLanguage",
+          "highlight",
+          "highlightAuto",
+          "replace",
+          "detectComponentNameFromCode",
+          "test",
+          "encodeURIComponent",
+          "use",
+          "useRef",
+          "useMemo",
+          "parse",
+          "closest",
+          "getAttribute",
+          "decodeURIComponent",
+          "writeText",
+          "setTimeout",
+          "alert",
+          "onApplyCode",
+          "add",
+          "remove",
+          "useState",
+          "getItem",
+          "setStudioMode",
+          "setItem",
+          "setIsTerminalOpen",
+          "setTerminalHistory",
+          "substring",
+          "toString",
+          "random",
+          "toLocaleTimeString",
+          "setAutoCodeWrite",
+          "traverse",
+          "push",
+          "Number",
+          "preventDefault",
+          "stopPropagation",
+          "setIsResizing",
+          "getBoundingClientRect",
+          "max",
+          "min",
+          "round",
+          "setSidebarWidth",
+          "removeEventListener",
+          "addEventListener",
+          "setCopilotWidth",
+          "setTerminalHeight",
+          "useEffect",
+          "String",
+          "trim",
+          "setCmdHistoryList",
+          "filter",
+          "setHistoryIndex",
+          "setTerminalInput",
+          "setIsExecutingCmd",
+          "fetch",
+          "stringify",
+          "json",
+          "setTerminalCwd",
+          "scrollIntoView",
+          "focus",
+          "handleExecuteTerminal",
+          "setExpandedSteps",
+          "has",
+          "delete",
+          "startsWith",
+          "getAsFile",
+          "setAttachedImages",
+          "readAsDataURL",
+          "setContextFiles",
+          "includes",
+          "setCopilotPrompt",
+          "slice",
+          "setAtMentionQuery",
+          "toLowerCase",
+          "addContextFile",
+          "trimEnd",
+          "pop",
+          "split",
+          "setActiveWorkflow",
+          "close",
+          "setIsWorking",
+          "setVibeSession",
+          "removeItem",
+          "setChatMessages",
+          "toTimeString",
+          "handleClearAll",
+          "warn",
+          "clearTimeout",
+          "catch",
+          "then",
+          "setEditorContent",
+          "fetchBlastRadius",
+          "setTargetRepo",
+          "setFileTree",
+          "error",
+          "current",
+          "addCommand",
+          "defineTheme",
+          "setTheme"
+        ],
+        "renders": [
+          "div",
+          "ChevronDown",
+          "ChevronRight",
+          "Folder",
+          "span",
+          "FileCode",
+          "button",
+          "Paperclip",
+          "header",
+          "Cpu",
+          "Icon",
+          "CheckCircle",
+          "AlertTriangle",
+          "RotateCcw",
+          "TerminalIcon",
+          "Zap",
+          "Shield",
+          "aside",
+          "Flame",
+          "strong",
+          "main",
+          "X",
+          "Sparkles",
+          "Check",
+          "DiffEditor",
+          "Editor",
+          "p",
+          "kbd",
+          "Minimize2",
+          "Maximize2",
+          "Trash2",
+          "pre",
+          "input",
+          "CornerDownLeft",
+          "footer",
+          "img",
+          "MarkdownRenderer",
+          "FileText",
+          "ul",
+          "li",
+          "Layers",
+          "Clock",
+          "Activity",
+          "form",
+          "label",
+          "Plus",
+          "ImageIcon",
+          "textarea",
+          "Square",
+          "Send"
+        ]
+      },
+      "entities": [
+        {
+          "name": "detectComponentNameFromCode",
+          "type": "function",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "MarkdownRenderer",
+          "type": "component",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleClick",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "App",
+          "type": "component",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "handleSelectMode",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "traverse",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleSidebarMouseDown",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseMove",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseUp",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleCopilotMouseDown",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseMove",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseUp",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleTerminalMouseDown",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseMove",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "onMouseUp",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleExecuteTerminal",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleTerminalKeyDown",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "toggleStepExpand",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handlePaste",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleImageFileSelect",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "removeImage",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleDrop",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "toggleContextFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "addContextFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "removeContextFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handlePromptChange",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleSelectAtMention",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleClearTelemetry",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleClearAll",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleAbortExecution",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleResetSession",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleGlobalKeyDown",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleEditorDidMount",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleEditorWillMount",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleOpenFile",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleOpenDiff",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleAcceptStagedDiff",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleRejectStagedDiff",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleCloseTab",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleSaveFile",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "fetchBlastRadius",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleRunIndex",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleRunVerify",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "updateGateStatus",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "isConversationalPrompt",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "isCodeModificationPrompt",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleApplyCode",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleUndoLastTxn",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleChatSubmit",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "handleVibeSubmit",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "handleCopilotSubmit",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "toggleFolder",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "renderTreeNode",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "apps/studio/src/main.tsx"
+      ]
+    },
+    "apps/studio/src/main.tsx": {
+      "file": "apps/studio/src/main.tsx",
+      "objective": {
+        "language": "TypeScript (TSX)",
+        "lines": 10,
+        "jsx": true,
+        "imports": 3,
+        "exports": 0,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "React",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "react, react-dom/client, ./App kullanarak main.tsx iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "react",
+          "react-dom/client",
+          "apps/studio/src/App.tsx"
+        ],
+        "calls": [
+          "render",
+          "createRoot",
+          "getElementById"
+        ],
+        "renders": [
+          "React.StrictMode",
+          "App"
+        ]
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "apps/studio/src/vite-env.d.ts": {
+      "file": "apps/studio/src/vite-env.d.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 2,
+        "jsx": false,
+        "imports": 0,
+        "exports": 0,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "vite-env.d.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [],
+        "calls": [],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "apps/studio/vite.config.ts": {
+      "file": "apps/studio/vite.config.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 33,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "vite, @vitejs/plugin-react, node:process kullanarak vite.config.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "vite",
+          "@vitejs/plugin-react",
+          "node:process"
+        ],
+        "calls": [
+          "defineConfig",
+          "react"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
     "i18next-local-inference/dashboard-client.tsx": {
       "file": "i18next-local-inference/dashboard-client.tsx",
       "objective": {
@@ -19,7 +842,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "react ve react-dom/client kullanarak çeşitli bileşenleri yöneten orkestrasyon modülü."
+        "purpose": "getJson, postJson, streamNdjson arayüz bileşenini (React) render eden UI modülü."
       },
       "graph": {
         "dependencies": [
@@ -76,7 +899,57 @@
           "statusLabel",
           "setBusyLocale",
           "onTranslateOne",
-          "setVerifyingLocale"
+          "setVerifyingLocale",
+          "onVerifyOne",
+          "onConfirmSame",
+          "useCallback",
+          "setUsage",
+          "getJson",
+          "useEffect",
+          "load",
+          "setBusyKey",
+          "setBusyPhase",
+          "postJson",
+          "onDataChanged",
+          "onClose",
+          "addMissing",
+          "encodeURIComponent",
+          "setBrowse",
+          "nav",
+          "setBusy",
+          "onSwitched",
+          "setError",
+          "open",
+          "then",
+          "setModels",
+          "setForm",
+          "Number",
+          "onSaved",
+          "set",
+          "modelOptions",
+          "useRef",
+          "setData",
+          "setDataVersion",
+          "loadData",
+          "setAutoFix",
+          "close",
+          "setSectionBusy",
+          "setSectionProgress",
+          "streamNdjson",
+          "catch",
+          "setProject",
+          "setProjectOpen",
+          "error",
+          "setCurrentSection",
+          "setCurrentKey",
+          "setSweepBusy",
+          "setSweepProgress",
+          "translateWholeKey",
+          "setCodeUsageOpen",
+          "setSettingsOpen",
+          "setSearch",
+          "runSectionStream",
+          "render"
         ],
         "renders": [
           "button",
@@ -251,21 +1124,14 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "3bb7c7ba-c3d0-4380-aa82-a68465fa4886",
-        "fileHash": "ddc6bcaf411080fed06d1a80e23a9496",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358353890,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
     "i18next-local-inference/i18n-dashboard.tsx": {
       "file": "i18next-local-inference/i18n-dashboard.tsx",
       "objective": {
         "language": "TypeScript (TSX)",
         "lines": 1449,
-        "jsx": false,
+        "jsx": true,
         "imports": 4,
         "exports": 1,
         "functions": 62,
@@ -278,7 +1144,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs, path ve os kullanarak locale dosyalarını tarayan ve yöneten modül."
+        "purpose": "fs, path, os kullanarak isLocaleDir, discoverLocalesDir, loadRecents iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -337,7 +1203,57 @@
           "fetch",
           "json",
           "every",
-          "loadStateFile"
+          "loadStateFile",
+          "ensureStateDir",
+          "loadConfirmedSame",
+          "saveConfirmedSame",
+          "unflagSuspicious",
+          "loadFlaggedSuspicious",
+          "saveFlaggedSuspicious",
+          "listLocaleCodes",
+          "getPath",
+          "isTranslatableSource",
+          "isGap",
+          "isConfirmedSame",
+          "isIgnoredSame",
+          "wordCount",
+          "set",
+          "get",
+          "entries",
+          "values",
+          "buildSchema",
+          "translateKeyViaOllama",
+          "loadTranslationCache",
+          "saveTranslationCache",
+          "String",
+          "setTimeout",
+          "send",
+          "broadcastAutoFix",
+          "translateKey",
+          "acceptTranslatedValue",
+          "setPath",
+          "saveLocale",
+          "judgeSameTranslation",
+          "markConfirmedSame",
+          "markFlaggedSuspicious",
+          "sleep",
+          "autoFixTranslatePass",
+          "autoVerifyPass",
+          "toISOString",
+          "enqueue",
+          "encode",
+          "close",
+          "findKeyContext",
+          "generateMissingKeyValue",
+          "basename",
+          "applyProject",
+          "resetPassCounters",
+          "projectInfo",
+          "localeCompare",
+          "dirname",
+          "cwd",
+          "Number",
+          "serve"
         ],
         "renders": []
       },
@@ -715,23 +1631,16 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "ef33de59-a739-4c9d-97be-b2171d3cbc8d",
-        "fileHash": "8f964ebe75aa11c0d0ffa3b04195a0fb",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358354748,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
     "mini-meta-cli/engine.ts": {
       "file": "mini-meta-cli/engine.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 246,
         "jsx": false,
         "imports": 10,
-        "exports": 0,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -742,7 +1651,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "React, ink ve çeşitli modülleri kullanan çok amaçlı orkestrasyon modülü."
+        "purpose": "react, ink, ./ollama kullanarak MiniTenguEngine iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -795,26 +1704,26 @@
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "65131306-bbf1-46af-92ce-427f4206a702",
-        "fileHash": "e99fb8fb45f7d996c63c26999eb4a2b9",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358355620,
+      "entities": [
+        {
+          "name": "MiniTenguEngine",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "mini-meta-cli/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/history.ts": {
       "file": "mini-meta-cli/history.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 56,
         "jsx": false,
         "imports": 1,
-        "exports": 0,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -825,7 +1734,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts modülünü içe aktaran bir dosyadır."
+        "purpose": "./types kullanarak MessageHistory iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -839,22 +1748,22 @@
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "f650861a-b403-478d-ad92-a2c7d3deef39",
-        "fileHash": "cc8a451f3f3bcbb090c1faed8316c9c2",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358356425,
+      "entities": [
+        {
+          "name": "MessageHistory",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "mini-meta-cli/engine.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/index.ts": {
       "file": "mini-meta-cli/index.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 88,
         "jsx": false,
         "imports": 2,
@@ -869,7 +1778,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "readline kullanarak printHelp ve ask fonksiyonlarını sunan bir CLI arayüzüdür."
+        "purpose": "readline, ./engine kullanarak printHelp, ask iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -909,23 +1818,16 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "9862bd10-1360-4f3c-88c7-a163a828ef8b",
-        "fileHash": "cd2ec680d082c879ec76a38069788a26",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358357187,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
-    "mini-meta-cli/ollama.ts": {
-      "file": "mini-meta-cli/ollama.ts",
+    "mini-meta-cli/my-web-site/script.js": {
+      "file": "mini-meta-cli/my-web-site/script.js",
       "objective": {
-        "language": "TypeScript",
-        "lines": 91,
+        "language": "JavaScript",
+        "lines": 27,
         "jsx": false,
-        "imports": 1,
-        "exports": 1,
+        "imports": 0,
+        "exports": 0,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -936,7 +1838,47 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts dosyasını içe aktaran bir dosyadır."
+        "purpose": "script.js iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [],
+        "calls": [
+          "addEventListener",
+          "forEach",
+          "querySelectorAll",
+          "preventDefault",
+          "scrollIntoView",
+          "querySelector",
+          "getAttribute",
+          "getElementById",
+          "trim",
+          "alert",
+          "reset"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "mini-meta-cli/ollama.ts": {
+      "file": "mini-meta-cli/ollama.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 91,
+        "jsx": false,
+        "imports": 1,
+        "exports": 2,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "./types kullanarak OllamaClient iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -960,22 +1902,22 @@
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "32f8839a-6fdb-4860-af6c-e96cd7000b73",
-        "fileHash": "df1f821761ed5147491636a3ec5e0476",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358357961,
+      "entities": [
+        {
+          "name": "OllamaClient",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "mini-meta-cli/engine.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/parser.ts": {
       "file": "mini-meta-cli/parser.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 244,
         "jsx": false,
         "imports": 1,
@@ -990,7 +1932,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts içindeki verileri işleyen bir ayrıştırıcıdır."
+        "purpose": "./types kullanarak parseAttributes, parseBodyParams, toArgs iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1071,21 +2013,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "c6d25322-d72f-4fa4-968e-f299d9bae5b9",
-        "fileHash": "b927eafafacb2f09b9540b9488364473",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358358778,
       "importedBy": [
         "mini-meta-cli/engine.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/permissions.ts": {
       "file": "mini-meta-cli/permissions.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 63,
         "jsx": false,
         "imports": 0,
@@ -1100,7 +2035,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "checkShellCommand entity'sini içeren tek fonksiyonlu bir modüldür."
+        "purpose": "checkShellCommand iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [],
@@ -1119,21 +2054,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "a4b8522e-9f9d-4c51-b157-8666944ffea8",
-        "fileHash": "09af4def431456ca1480e63919a6edd0",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358359493,
       "importedBy": [
         "mini-meta-cli/tools/shell.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/prompt.ts": {
       "file": "mini-meta-cli/prompt.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 108,
         "jsx": false,
         "imports": 3,
@@ -1148,7 +2076,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts, os ve path kullanarak prompt yapılarını oluşturur."
+        "purpose": "./types, os, path kullanarak buildSystemPrompt, buildFewShotMessages, toolResultFeedback iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1201,12 +2129,6 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "5d294b08-e353-4ffe-9c3d-6a2eddfdc7cd",
-        "fileHash": "4ad2cda784e44803c286b4d268bfc309",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358360328,
       "importedBy": [
         "mini-meta-cli/engine.ts",
         "mini-meta-cli/tools/edit.ts",
@@ -1214,17 +2136,16 @@
         "mini-meta-cli/tools/grep.ts",
         "mini-meta-cli/tools/read.ts",
         "mini-meta-cli/tools/write.ts"
-      ],
-      "importance": 6
+      ]
     },
     "mini-meta-cli/state.ts": {
       "file": "mini-meta-cli/state.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 52,
         "jsx": false,
         "imports": 1,
-        "exports": 0,
+        "exports": 1,
         "functions": 1,
         "hooks": 0,
         "components": 0,
@@ -1235,7 +2156,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts içinden normalizePath entity'sini kullanır."
+        "purpose": "./types kullanarak SessionState, normalizePath iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1257,33 +2178,67 @@
       },
       "entities": [
         {
+          "name": "SessionState",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
           "name": "normalizePath",
           "type": "function",
           "async": false,
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "c2c5b65e-c27c-4e7c-89f0-87790cb54c7f",
-        "fileHash": "ad5203faaa0bda47cc243134745e336a",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358361101,
       "importedBy": [
         "mini-meta-cli/engine.ts",
+        "mini-meta-cli/tools.ts",
         "mini-meta-cli/tools/edit.ts",
         "mini-meta-cli/tools/index.ts",
         "mini-meta-cli/tools/read.ts",
         "mini-meta-cli/tools/todo.ts",
-        "mini-meta-cli/tools/write.ts",
-        "mini-meta-cli/tools.ts"
-      ],
-      "importance": 7
+        "mini-meta-cli/tools/write.ts"
+      ]
+    },
+    "mini-meta-cli/tools.ts": {
+      "file": "mini-meta-cli/tools.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 11,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "./state, ./tools/index, ./types kullanarak tools.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "mini-meta-cli/state.ts",
+          "mini-meta-cli/tools/index.ts",
+          "mini-meta-cli/types.ts"
+        ],
+        "calls": [
+          "cwd",
+          "createToolRegistry"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
     },
     "mini-meta-cli/tools/edit.ts": {
       "file": "mini-meta-cli/tools/edit.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 125,
         "jsx": false,
         "imports": 4,
@@ -1298,7 +2253,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs, types, state ve prompt kullanarak düzenleme aracı oluşturan modül."
+        "purpose": "fs, ../types, ../state kullanarak normalizeQuotes, findActualString, collapse iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1364,21 +2319,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "e98e2eef-2893-4ede-80f2-1a394fa73f5a",
-        "fileHash": "82a559c01d9363e2065f88b308092f54",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358361888,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/glob.ts": {
       "file": "mini-meta-cli/tools/glob.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 108,
         "jsx": false,
         "imports": 4,
@@ -1393,7 +2341,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs, path, types ve prompt kullanarak glob patternlerini düzenleyen araçlar."
+        "purpose": "fs, path, ../types kullanarak createGlobTool, globToRegExp, escapeRegExp iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1446,21 +2394,14 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "c5eb8bde-63f9-49ab-90bb-bdc485bc2797",
-        "fileHash": "4199543c8a5a241e5c568dfb16dae70d",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358362638,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/grep.ts": {
       "file": "mini-meta-cli/tools/grep.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 146,
         "jsx": false,
         "imports": 5,
@@ -1475,7 +2416,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "child_process, fs, path, types.ts ve prompt.ts kullanarak createGrepTool, shellQuote, walk"
+        "purpose": "child_process, fs, path kullanarak createGrepTool, shellQuote, walk iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1541,25 +2482,18 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "2ef5854b-c7b7-4e7e-a875-9738f12b3068",
-        "fileHash": "9946c249dcdc062071ba4d303014df91",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358363568,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/index.ts": {
       "file": "mini-meta-cli/tools/index.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 38,
         "jsx": false,
         "imports": 10,
-        "exports": 6,
+        "exports": 3,
         "functions": 2,
         "hooks": 0,
         "components": 0,
@@ -1570,7 +2504,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "createToolRegistry ve findTool aracılığıyla araçları yöneten kayıt modülü."
+        "purpose": "../types, ../state, ./shell kullanarak createToolRegistry, findTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1614,22 +2548,15 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "ae80c7b3-a564-42be-8a44-016216bad88e",
-        "fileHash": "66e8a09abfc084b330fd9f47b27be861",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358364360,
       "importedBy": [
         "mini-meta-cli/engine.ts",
         "mini-meta-cli/tools.ts"
-      ],
-      "importance": 2
+      ]
     },
     "mini-meta-cli/tools/read.ts": {
       "file": "mini-meta-cli/tools/read.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 65,
         "jsx": false,
         "imports": 4,
@@ -1644,7 +2571,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs, types, state ve prompt kullanarak addLineNumbers ve createReadTool oluşturur."
+        "purpose": "fs, ../types, ../state kullanarak addLineNumbers, createReadTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1687,21 +2614,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "3fa56cdd-6743-4b25-8f15-e16edbfc82f8",
-        "fileHash": "010a6f4184652200f3f514381f289898",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358365182,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/shell.ts": {
       "file": "mini-meta-cli/tools/shell.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 37,
         "jsx": false,
         "imports": 3,
@@ -1716,7 +2636,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "child_process ve türleri kullanarak createShellTool entity'sini oluşturur."
+        "purpose": "child_process, ../types, ../permissions kullanarak createShellTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1743,21 +2663,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "5b55ceb8-7d40-4bce-8026-06f9e81dbf51",
-        "fileHash": "70ca3c32036b9e119958bd98e7f17b6a",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358365912,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/todo.ts": {
       "file": "mini-meta-cli/tools/todo.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 42,
         "jsx": false,
         "imports": 2,
@@ -1772,7 +2685,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "mini-meta-cli/types.ts ve mini-meta-cli/state.ts kullanarak createTodoTool oluşturur."
+        "purpose": "../types, ../state kullanarak createTodoTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1798,21 +2711,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "e5ffb5fa-1864-4331-bad2-7a3029d1f596",
-        "fileHash": "164d7b26a0df075e949b01ae3ddd9b23",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358366803,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/web.ts": {
       "file": "mini-meta-cli/tools/web.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 138,
         "jsx": false,
         "imports": 2,
@@ -1827,7 +2733,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "child_process ve mini-meta-cli/types.ts kullanarak araçlar oluşturur."
+        "purpose": "child_process, ../types kullanarak createFetchUrlTool, createNewsTool, createSearchTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1870,21 +2776,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "d2e9e7a3-3eb4-4d65-b5ba-128d526e6084",
-        "fileHash": "c7a1280785a9ba342dfcad83c0b83682",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358367593,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/tools/write.ts": {
       "file": "mini-meta-cli/tools/write.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 46,
         "jsx": false,
         "imports": 5,
@@ -1899,7 +2798,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "cleanMarkdownFences ve createWriteTool içeren yazma aracı modülüdür."
+        "purpose": "fs, path, ../types kullanarak cleanMarkdownFences, createWriteTool iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -1937,58 +2836,9 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "2d79bab9-e273-47a4-beb1-59e3de0e9e8c",
-        "fileHash": "255641045f584ca5f236852e10776719",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358368366,
       "importedBy": [
         "mini-meta-cli/tools/index.ts"
-      ],
-      "importance": 1
-    },
-    "mini-meta-cli/tools.ts": {
-      "file": "mini-meta-cli/tools.ts",
-      "objective": {
-        "language": "TypeScript",
-        "lines": 11,
-        "jsx": false,
-        "imports": 3,
-        "exports": 1,
-        "functions": 0,
-        "hooks": 0,
-        "components": 0,
-        "framework": "TypeScript",
-        "isRoute": false,
-        "isLayout": false,
-        "isDynamic": false,
-        "route": null
-      },
-      "semantic": {
-        "purpose": "state, tools ve types modüllerini içeren bir yardımcı dosyadır."
-      },
-      "graph": {
-        "dependencies": [
-          "mini-meta-cli/state.ts",
-          "mini-meta-cli/tools/index.ts",
-          "mini-meta-cli/types.ts"
-        ],
-        "calls": [
-          "cwd",
-          "createToolRegistry"
-        ],
-        "renders": []
-      },
-      "entities": [],
-      "identity": {
-        "analysisId": "80d235c4-c292-49e2-a7f3-1fcb8fe520fd",
-        "fileHash": "7769bbc8a9ae6d0ea98e0a1800e157ca",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358369069,
-      "importedBy": [],
-      "importance": 0
+      ]
     },
     "mini-meta-cli/tui.tsx": {
       "file": "mini-meta-cli/tui.tsx",
@@ -2008,7 +2858,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "React ve Ink kullanarak MiniTenguOrchestrator için TUI sağlar."
+        "purpose": "MiniTenguOrchestrator arayüz bileşenini (React) render eden UI modülü."
       },
       "graph": {
         "dependencies": [
@@ -2032,21 +2882,14 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "96f424ee-8193-4b58-8b30-4917ec5fb2cb",
-        "fileHash": "3c075414caab025623c658e6c0a919c3",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358369819,
       "importedBy": [
         "mini-meta-cli/engine.ts"
-      ],
-      "importance": 1
+      ]
     },
     "mini-meta-cli/types.ts": {
       "file": "mini-meta-cli/types.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 67,
         "jsx": false,
         "imports": 0,
@@ -2061,7 +2904,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "Herhangi bir entity, import veya fonksiyon içermeyen tip tanımlama dosyası."
+        "purpose": "types.ts iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [],
@@ -2069,12 +2912,6 @@
         "renders": []
       },
       "entities": [],
-      "identity": {
-        "analysisId": "eaff8f29-b22b-4dfb-a6a0-3a9ec362b15a",
-        "fileHash": "8bcc26e2e5590993daf65ae9efa8ea5a",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358370598,
       "importedBy": [
         "mini-meta-cli/engine.ts",
         "mini-meta-cli/history.ts",
@@ -2082,6 +2919,7 @@
         "mini-meta-cli/parser.ts",
         "mini-meta-cli/prompt.ts",
         "mini-meta-cli/state.ts",
+        "mini-meta-cli/tools.ts",
         "mini-meta-cli/tools/edit.ts",
         "mini-meta-cli/tools/glob.ts",
         "mini-meta-cli/tools/grep.ts",
@@ -2090,17 +2928,15 @@
         "mini-meta-cli/tools/shell.ts",
         "mini-meta-cli/tools/todo.ts",
         "mini-meta-cli/tools/web.ts",
-        "mini-meta-cli/tools/write.ts",
-        "mini-meta-cli/tools.ts"
-      ],
-      "importance": 16
+        "mini-meta-cli/tools/write.ts"
+      ]
     },
     "repo-intelligence-layer/analysis.tsx": {
       "file": "repo-intelligence-layer/analysis.tsx",
       "objective": {
         "language": "TypeScript (TSX)",
         "lines": 1764,
-        "jsx": false,
+        "jsx": true,
         "imports": 5,
         "exports": 0,
         "functions": 28,
@@ -2113,7 +2949,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "TypeScript kullanarak dosyaları analiz eden ve state yönetimi sağlayan modül."
+        "purpose": "fs, path, crypto kullanarak getCodeFiles, loadState, saveState iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2173,7 +3009,57 @@
           "getText",
           "isFunctionDeclaration",
           "hasExportModifier",
-          "addEntity"
+          "addEntity",
+          "isAsyncFn",
+          "isVariableStatement",
+          "isIdentifier",
+          "isArrowFunction",
+          "isFunctionExpression",
+          "isCallExpression",
+          "isPropertyAccessExpression",
+          "forEachChild",
+          "visit",
+          "filter",
+          "analyzeWithAst",
+          "relPath",
+          "map",
+          "fetch",
+          "json",
+          "match",
+          "max",
+          "lastIndexOf",
+          "stripRepetitionLoop",
+          "warn",
+          "get",
+          "generateDeepSummary",
+          "persistDeepSummary",
+          "exec",
+          "dirname",
+          "isFile",
+          "getJsonSidecars",
+          "values",
+          "text",
+          "file",
+          "logEvent",
+          "hashContent",
+          "saveState",
+          "mkdirSync",
+          "log",
+          "extractDependencies",
+          "resolveLocalImport",
+          "safeAnalyzeWithAst",
+          "computeRoute",
+          "extractSidecarViaLLM",
+          "randomUUID",
+          "loadState",
+          "analyzeFile",
+          "rebuildKnowledgeGraph",
+          "setTimeout",
+          "serve",
+          "enqueue",
+          "encode",
+          "delete",
+          "handleExplainRequest"
         ],
         "renders": []
       },
@@ -2347,22 +3233,1712 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "6a6a093b-2279-4444-9685-f7f4d7df7058",
-        "fileHash": "d6ba11a8c2fc027189476314f04d47a4",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358371371,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
-    "src/agents/implementation-planner.ts": {
-      "file": "src/agents/implementation-planner.ts",
+    "repo-intelligence-layer/scripts/blast-radius.js": {
+      "file": "repo-intelligence-layer/scripts/blast-radius.js",
       "objective": {
-        "language": "TypeScript",
-        "lines": 94,
+        "language": "JavaScript",
+        "lines": 482,
+        "jsx": false,
+        "imports": 4,
+        "exports": 0,
+        "functions": 12,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path, child_process kullanarak relPath, absPath, runTsc iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path",
+          "child_process",
+          "child_process"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "replace",
+          "relative",
+          "log",
+          "repeat",
+          "execSync",
+          "includes",
+          "filter",
+          "split",
+          "trim",
+          "test",
+          "forEach",
+          "slice",
+          "existsSync",
+          "parse",
+          "readFileSync",
+          "normalizeKey",
+          "entries",
+          "map",
+          "some",
+          "push",
+          "find",
+          "add",
+          "auditFile",
+          "startsWith",
+          "match",
+          "auditCodeHealth",
+          "every",
+          "values",
+          "runTsc",
+          "exec2",
+          "pop",
+          "exit",
+          "error",
+          "absPath",
+          "relPath",
+          "getBlastRadius",
+          "runThemeCheck",
+          "runEmojiCheck",
+          "runI18nCheck",
+          "runCodeHealthCheck",
+          "printSummary",
+          "getChangedFiles",
+          "runFullAudit"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "relPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "absPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runTsc",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getBlastRadius",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "normalizeKey",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runThemeCheck",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runEmojiCheck",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runI18nCheck",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runCodeHealthCheck",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printSummary",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getChangedFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runFullAudit",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/code-health.js": {
+      "file": "repo-intelligence-layer/scripts/code-health.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 423,
         "jsx": false,
         "imports": 3,
+        "exports": 0,
+        "functions": 7,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path, typescript kullanarak relPath, getSourceFiles, auditCodeHealth iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path",
+          "typescript"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "replace",
+          "relative",
+          "existsSync",
+          "readdirSync",
+          "isDirectory",
+          "some",
+          "includes",
+          "getSourceFiles",
+          "test",
+          "push",
+          "relPath",
+          "readFileSync",
+          "split",
+          "forEach",
+          "trim",
+          "exec",
+          "slice",
+          "createSourceFile",
+          "endsWith",
+          "getLineAndCharacterOfPosition",
+          "isDebuggerStatement",
+          "getLine",
+          "getStart",
+          "getText",
+          "isCallExpression",
+          "isPropertyAccessExpression",
+          "isCatchClause",
+          "isAsExpression",
+          "isIfStatement",
+          "isForStatement",
+          "isForOfStatement",
+          "isForInStatement",
+          "isWhileStatement",
+          "isDoStatement",
+          "isConditionalExpression",
+          "forEachChild",
+          "walk",
+          "log",
+          "entries",
+          "repeat",
+          "padEnd",
+          "String",
+          "keys",
+          "sort",
+          "filter",
+          "exit",
+          "error",
+          "auditCodeHealth",
+          "printIssues",
+          "concat",
+          "flatMap",
+          "printSummary",
+          "padStart"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "relPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getSourceFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "auditCodeHealth",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getLine",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printIssues",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printSummary",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/depencies.js": {
+      "file": "repo-intelligence-layer/scripts/depencies.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 689,
+        "jsx": false,
+        "imports": 4,
+        "exports": 0,
+        "functions": 42,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path, child_process kullanarak loadGraph, readSourceLines, findIdentifierLines iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path",
+          "child_process",
+          "repo-intelligence-layer/scripts/i18n-indexer.js"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "replace",
+          "existsSync",
+          "error",
+          "exit",
+          "parse",
+          "readFileSync",
+          "isAbsolute",
+          "split",
+          "readSourceLines",
+          "forEach",
+          "test",
+          "push",
+          "basename",
+          "toLocaleString",
+          "floor",
+          "now",
+          "readdirSync",
+          "isDirectory",
+          "walk",
+          "statSync",
+          "relative",
+          "getTime",
+          "log",
+          "formatDate",
+          "formatAge",
+          "findStaleFiles",
+          "slice",
+          "filter",
+          "map",
+          "loadGraph",
+          "printFreshnessBanner",
+          "toLowerCase",
+          "entries",
+          "includes",
+          "some",
+          "sort",
+          "printNode",
+          "printIdentityCard",
+          "formatWithLines",
+          "findImportLines",
+          "exec",
+          "match",
+          "pop",
+          "shift",
+          "has",
+          "add",
+          "extname",
+          "toUpperCase",
+          "charAt",
+          "trim",
+          "splitCamelWords",
+          "execFileSync",
+          "parseInt",
+          "toFixed",
+          "categorizeNode",
+          "deriveRole",
+          "transitiveDependents",
+          "riskLevel",
+          "computeStability",
+          "deriveFramework",
+          "formatSizeKB",
+          "String",
+          "repeat",
+          "max",
+          "padEnd",
+          "nodeRenders",
+          "findJsxLines",
+          "extractAttrValues",
+          "writeFileSync",
+          "stringify",
+          "fetch",
+          "json",
+          "sqrt",
+          "tokenize",
+          "loadEmbedCache",
+          "fetchOllamaEmbedding",
+          "nodeSimilarityText",
+          "cosineSim",
+          "saveEmbedCache",
+          "bowVector",
+          "cosineSimSparse",
+          "round",
+          "findIdentifierLines",
+          "cmdQuery",
+          "cmdFile",
+          "cmdDependents",
+          "cmdDeps",
+          "cmdCallers",
+          "cmdWhere",
+          "cmdStyle",
+          "cmdImpact",
+          "cmdChange",
+          "catch",
+          "cmdSimilar",
+          "queryI18n"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "loadGraph",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "readSourceLines",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "findIdentifierLines",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "findImportLines",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "formatWithLines",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "formatDate",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "formatAge",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "findStaleFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printFreshnessBanner",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printNode",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdQuery",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdDependents",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdDeps",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "findJsxLines",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "extractAttrValues",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "nodeRenders",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "transitiveDependents",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "riskLevel",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "categorizeNode",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "friendlyScreenName",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "splitCamelWords",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "deriveRole",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "deriveFramework",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "computeStability",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "formatSizeKB",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printIdentityCard",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdWhere",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdStyle",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdImpact",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdChange",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "nodeSimilarityText",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "loadEmbedCache",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "saveEmbedCache",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "fetchOllamaEmbedding",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "cosineSim",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "tokenize",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "bowVector",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cosineSimSparse",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "cmdSimilar",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "cmdCallers",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/emoji-linter.js": {
+      "file": "repo-intelligence-layer/scripts/emoji-linter.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 307,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 8,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak detectContext, getSourceFiles, relPath iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "trim",
+          "test",
+          "startsWith",
+          "existsSync",
+          "readdirSync",
+          "isDirectory",
+          "includes",
+          "getSourceFiles",
+          "push",
+          "replace",
+          "relative",
+          "relPath",
+          "some",
+          "shouldSkip",
+          "readFileSync",
+          "split",
+          "forEach",
+          "matchAll",
+          "detectContext",
+          "map",
+          "slice",
+          "filter",
+          "log",
+          "entries",
+          "repeat",
+          "padEnd",
+          "String",
+          "keys",
+          "sort",
+          "concat",
+          "flatMap",
+          "auditFile",
+          "exit",
+          "error",
+          "printViolations",
+          "printSummary",
+          "collectAll",
+          "padStart"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "detectContext",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getSourceFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "relPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "shouldSkip",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "auditFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printViolations",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printSummary",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "collectAll",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/i18n-indexer.js": {
+      "file": "repo-intelligence-layer/scripts/i18n-indexer.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 304,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 8,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak normalizeText, flattenObject, getSourceFiles iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "find",
+          "existsSync",
+          "trim",
+          "replace",
+          "normalize",
+          "toLocaleLowerCase",
+          "entries",
+          "isArray",
+          "assign",
+          "flattenObject",
+          "readdirSync",
+          "isDirectory",
+          "includes",
+          "getSourceFiles",
+          "test",
+          "push",
+          "split",
+          "forEach",
+          "exec",
+          "now",
+          "error",
+          "filter",
+          "endsWith",
+          "basename",
+          "parse",
+          "readFileSync",
+          "add",
+          "warn",
+          "relative",
+          "extractStringLiterals",
+          "has",
+          "set",
+          "get",
+          "sort",
+          "from",
+          "keys",
+          "dirname",
+          "mkdirSync",
+          "writeFileSync",
+          "stringify",
+          "statSync",
+          "checkStaleDir",
+          "isIndexStale",
+          "buildI18nIndex",
+          "log",
+          "normalizeText",
+          "toUpperCase",
+          "slice",
+          "exit",
+          "queryI18n"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "normalizeText",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "flattenObject",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getSourceFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "extractStringLiterals",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "buildI18nIndex",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "isIndexStale",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "checkStaleDir",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "queryI18n",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "repo-intelligence-layer/scripts/depencies.js"
+      ]
+    },
+    "repo-intelligence-layer/scripts/index-graph.js": {
+      "file": "repo-intelligence-layer/scripts/index-graph.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 379,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 6,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path, typescript kullanarak scanFiles, walk, resolveImport iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path",
+          "typescript"
+        ],
+        "calls": [
+          "require",
+          "error",
+          "exit",
+          "resolve",
+          "cwd",
+          "slice",
+          "findIndex",
+          "startsWith",
+          "existsSync",
+          "readdirSync",
+          "has",
+          "join",
+          "isDirectory",
+          "walk",
+          "isFile",
+          "toLowerCase",
+          "extname",
+          "replace",
+          "relative",
+          "push",
+          "sort",
+          "dirname",
+          "readFileSync",
+          "createSourceFile",
+          "isImportDeclaration",
+          "isExportDeclaration",
+          "isExportAssignment",
+          "isFunctionDeclaration",
+          "Boolean",
+          "some",
+          "toUpperCase",
+          "isVariableStatement",
+          "isIdentifier",
+          "isArrowFunction",
+          "isFunctionExpression",
+          "isClassDeclaration",
+          "isCallExpression",
+          "isStringLiteral",
+          "add",
+          "isPropertyAccessExpression",
+          "isJsxElement",
+          "getText",
+          "isJsxSelfClosingElement",
+          "forEachChild",
+          "visit",
+          "map",
+          "resolveImport",
+          "includes",
+          "basename",
+          "endsWith",
+          "split",
+          "from",
+          "log",
+          "now",
+          "scanFiles",
+          "forEach",
+          "analyzeFile",
+          "set",
+          "mkdirSync",
+          "writeFileSync",
+          "stringify",
+          "keys",
+          "toFixed",
+          "statSync",
+          "runIndexer"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "scanFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "resolveImport",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "analyzeFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "visit",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runIndexer",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/route-navigator.js": {
+      "file": "repo-intelligence-layer/scripts/route-navigator.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 405,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 10,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak parseScreens, resolveComponentFile, getSourceFiles iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "existsSync",
+          "readFileSync",
+          "exec",
+          "match",
+          "resolveComponentFile",
+          "indexOf",
+          "slice",
+          "lastIndexOf",
+          "push",
+          "replace",
+          "relative",
+          "readdirSync",
+          "isDirectory",
+          "includes",
+          "getSourceFiles",
+          "test",
+          "split",
+          "forEach",
+          "trim",
+          "matchAll",
+          "add",
+          "parseScreens",
+          "parseNavigateCalls",
+          "parseRouteParams",
+          "toISOString",
+          "dirname",
+          "mkdirSync",
+          "writeFileSync",
+          "stringify",
+          "statSync",
+          "parse",
+          "buildRouteMap",
+          "log",
+          "repeat",
+          "filter",
+          "padEnd",
+          "find",
+          "toLowerCase",
+          "map",
+          "loadOrBuild",
+          "exit",
+          "error",
+          "printScreen",
+          "printTree",
+          "printMap"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "parseScreens",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "resolveComponentFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getSourceFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "parseNavigateCalls",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "parseRouteParams",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "buildRouteMap",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "loadOrBuild",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printMap",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printScreen",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printTree",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/supabase-mapper.js": {
+      "file": "repo-intelligence-layer/scripts/supabase-mapper.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 471,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 12,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak getFiles, relPath, parseSupabaseCalls iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "existsSync",
+          "readdirSync",
+          "isDirectory",
+          "includes",
+          "getFiles",
+          "test",
+          "push",
+          "replace",
+          "relative",
+          "relPath",
+          "readFileSync",
+          "split",
+          "forEach",
+          "matchAll",
+          "find",
+          "add",
+          "match",
+          "trim",
+          "values",
+          "filter",
+          "endsWith",
+          "startsWith",
+          "toLowerCase",
+          "flatMap",
+          "parseSupabaseCalls",
+          "parseMigrations",
+          "statSync",
+          "parseTypeFile",
+          "toISOString",
+          "keys",
+          "dirname",
+          "mkdirSync",
+          "writeFileSync",
+          "stringify",
+          "parse",
+          "buildMap",
+          "sort",
+          "entries",
+          "log",
+          "padEnd",
+          "repeat",
+          "map",
+          "slice",
+          "loadOrBuild",
+          "exit",
+          "error",
+          "printTable",
+          "printRpcs",
+          "printMigrations",
+          "printTypes",
+          "printMap"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "getFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "relPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "parseSupabaseCalls",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "parseMigrations",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "parseTypeFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "buildMap",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "loadOrBuild",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printMap",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printTable",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printRpcs",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printMigrations",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printTypes",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "repo-intelligence-layer/scripts/theme-audit.js": {
+      "file": "repo-intelligence-layer/scripts/theme-audit.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 357,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 8,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak getCSSVars, walk, getSourceFiles iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "require",
+          "resolve",
+          "cwd",
+          "join",
+          "existsSync",
+          "readdirSync",
+          "isDirectory",
+          "includes",
+          "walk",
+          "endsWith",
+          "readFileSync",
+          "matchAll",
+          "add",
+          "getSourceFiles",
+          "test",
+          "push",
+          "replace",
+          "relative",
+          "relPath",
+          "some",
+          "split",
+          "isThemeDefinitionFile",
+          "forEach",
+          "trim",
+          "startsWith",
+          "toLowerCase",
+          "has",
+          "getCSSVars",
+          "log",
+          "entries",
+          "repeat",
+          "padEnd",
+          "String",
+          "slice",
+          "keys",
+          "sort",
+          "filter",
+          "exit",
+          "error",
+          "auditFile",
+          "printViolations",
+          "concat",
+          "flatMap",
+          "printSummary",
+          "padStart"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "getCSSVars",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getSourceFiles",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "relPath",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "isThemeDefinitionFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "auditFile",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printViolations",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "printSummary",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/benchmark-local-llm.ts": {
+      "file": "scripts/benchmark-local-llm.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 230,
+        "jsx": false,
+        "imports": 2,
+        "exports": 0,
+        "functions": 5,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "child_process, typescript kullanarak getGpuMemory, getOllamaPs, verifyTypeScriptSyntax iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "child_process",
+          "typescript"
+        ],
+        "calls": [
+          "execSync",
+          "parseInt",
+          "trim",
+          "split",
+          "match",
+          "replace",
+          "createSourceFile",
+          "push",
+          "log",
+          "getGpuMemory",
+          "now",
+          "setTimeout",
+          "warn",
+          "abort",
+          "fetch",
+          "stringify",
+          "clearTimeout",
+          "text",
+          "getReader",
+          "read",
+          "getOllamaPs",
+          "decode",
+          "pop",
+          "parse",
+          "round",
+          "parseFloat",
+          "toFixed",
+          "verifyTypeScriptSyntax",
+          "join",
+          "runBenchmark",
+          "error",
+          "padEnd",
+          "toString",
+          "catch",
+          "main"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "getGpuMemory",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "getOllamaPs",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "verifyTypeScriptSyntax",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "runBenchmark",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "main",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/run-chaos-suite.ts": {
+      "file": "scripts/run-chaos-suite.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 59,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/fault-injector, fs, path kullanarak main iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/fault-injector.ts",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "log",
+          "join",
+          "cwd",
+          "existsSync",
+          "rmSync",
+          "runMonteCarloSimulation",
+          "toFixed",
+          "round",
+          "error",
+          "exit",
+          "catch",
+          "main"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "main",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/run-model-arena.ts": {
+      "file": "scripts/run-model-arena.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 78,
+        "jsx": false,
+        "imports": 1,
+        "exports": 0,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/model-arena kullanarak runTournament iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/model-arena.ts"
+        ],
+        "calls": [
+          "log",
+          "slice",
+          "join",
+          "write",
+          "padEnd",
+          "evaluateCompetitorOnTask",
+          "push",
+          "toFixed",
+          "compileLeaderboard",
+          "forEach",
+          "toString",
+          "catch",
+          "runTournament"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "runTournament",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/test-behavioral-and-semantic.ts": {
+      "file": "scripts/test-behavioral-and-semantic.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 183,
+        "jsx": false,
+        "imports": 4,
         "exports": 0,
         "functions": 0,
         "hooks": 0,
@@ -2374,7 +4950,459 @@
         "route": null
       },
       "semantic": {
-        "purpose": "LLM istemcisi ve AST köprüsü kullanarak uygulama planı oluşturur."
+        "purpose": "../src/intelligence/patch-integrity, ../src/intelligence/behavioral-integrity, fs kullanarak test-behavioral-and-semantic.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/patch-integrity.ts",
+          "src/intelligence/behavioral-integrity.ts",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "log",
+          "cwd",
+          "fingerprintContent",
+          "evaluate",
+          "join",
+          "existsSync",
+          "mkdirSync",
+          "writeFileSync",
+          "captureFingerprint",
+          "unlinkSync",
+          "evaluateRegression"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "scripts/test-model-resilience.ts": {
+      "file": "scripts/test-model-resilience.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 125,
+        "jsx": false,
+        "imports": 1,
+        "exports": 0,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/llm/model-resilience-layer kullanarak test-model-resilience.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/llm/model-resilience-layer.ts"
+        ],
+        "calls": [
+          "log",
+          "getInstance",
+          "detectGPU",
+          "toFixed",
+          "createOrUpdateCheckpoint",
+          "extractResumableBoundary",
+          "pop",
+          "split",
+          "stitchResumedCode",
+          "endsWith",
+          "trim",
+          "selectOptimalProvider",
+          "reportOutcome"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "scripts/test-patch-integrity.ts": {
+      "file": "scripts/test-patch-integrity.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 78,
+        "jsx": false,
+        "imports": 1,
+        "exports": 0,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/patch-integrity kullanarak test-patch-integrity.ts iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/patch-integrity.ts"
+        ],
+        "calls": [
+          "cwd",
+          "fingerprintContent",
+          "log",
+          "evaluate"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "scripts/test-stress-integrity.ts": {
+      "file": "scripts/test-stress-integrity.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 152,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 4,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/transactional-workspace, fs, path kullanarak testCrashDuringCommit, testConcurrentWrite, testUndoConflict iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/transactional-workspace.ts",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "log",
+          "join",
+          "cwd",
+          "existsSync",
+          "mkdirSync",
+          "writeFileSync",
+          "executeTransaction",
+          "includes",
+          "readFileSync",
+          "recoverCrash",
+          "hash",
+          "undoTransaction",
+          "testCrashDuringCommit",
+          "testConcurrentWrite",
+          "testUndoConflict",
+          "rmSync",
+          "catch",
+          "main"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "testCrashDuringCommit",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "testConcurrentWrite",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "testUndoConflict",
+          "type": "function",
+          "async": true,
+          "exported": false
+        },
+        {
+          "name": "main",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/test-transactional-patch.ts": {
+      "file": "scripts/test-transactional-patch.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 131,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/transactional-patch-engine, fs, path kullanarak runTests iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/transactional-patch-engine.ts",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "log",
+          "join",
+          "cwd",
+          "existsSync",
+          "mkdirSync",
+          "writeFileSync",
+          "beginTransaction",
+          "stage",
+          "commit",
+          "readFileSync",
+          "includes",
+          "rmSync",
+          "catch",
+          "runTests"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "runTests",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "scripts/test-transactional-workspace.ts": {
+      "file": "scripts/test-transactional-workspace.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 134,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../src/intelligence/transactional-workspace, fs, path kullanarak runSuite iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/transactional-workspace.ts",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "log",
+          "join",
+          "cwd",
+          "existsSync",
+          "mkdirSync",
+          "writeFileSync",
+          "executeTransaction",
+          "readFileSync",
+          "includes",
+          "undoTransaction",
+          "redoTransaction",
+          "toISOString",
+          "appendFileSync",
+          "stringify",
+          "recoverCrash",
+          "getJournal",
+          "slice",
+          "rmSync",
+          "catch",
+          "runSuite"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "runSuite",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
+    },
+    "src/agents/code-executor.ts": {
+      "file": "src/agents/code-executor.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 300,
+        "jsx": false,
+        "imports": 5,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "path, fs, ../llm/client kullanarak CodeExecutorAgent iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "path",
+          "fs",
+          "src/llm/client.ts",
+          "src/types/index.ts",
+          "src/intelligence/surgical-patch.ts"
+        ],
+        "calls": [
+          "cwd",
+          "log",
+          "onStepProgress",
+          "join",
+          "existsSync",
+          "readFileSync",
+          "unlinkSync",
+          "push",
+          "generateCodeForStep",
+          "trim",
+          "dirname",
+          "mkdirSync",
+          "writeFileSync",
+          "calculateLineDiff",
+          "error",
+          "pop",
+          "split",
+          "map",
+          "slice",
+          "chatStream",
+          "parseHunks",
+          "applyHunks",
+          "includes",
+          "cleanCodeOutput",
+          "startsWith",
+          "replace",
+          "match"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "CodeExecutorAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "src/agents/orchestrator.ts"
+      ]
+    },
+    "src/agents/code-healer.ts": {
+      "file": "src/agents/code-healer.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 205,
+        "jsx": false,
+        "imports": 6,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "path, fs, ../llm/client kullanarak CodeHealerAgent iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "path",
+          "fs",
+          "src/llm/client.ts",
+          "src/intelligence/patch-integrity.ts",
+          "src/intelligence/behavioral-integrity.ts",
+          "src/types/index.ts"
+        ],
+        "calls": [
+          "cwd",
+          "join",
+          "existsSync",
+          "readFileSync",
+          "writeFileSync",
+          "log",
+          "error",
+          "pop",
+          "split",
+          "map",
+          "slice",
+          "chat",
+          "cleanCodeOutput",
+          "trim",
+          "captureBaseline",
+          "fingerprintContent",
+          "evaluate",
+          "warn",
+          "evaluateRegression",
+          "startsWith",
+          "replace",
+          "match"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "CodeHealerAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "src/agents/orchestrator.ts"
+      ]
+    },
+    "src/agents/implementation-planner.ts": {
+      "file": "src/agents/implementation-planner.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 132,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../llm/client, ../intelligence/ast-bridge, ../types kullanarak ImplementationPlannerAgent iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2387,34 +5415,37 @@
           "slice",
           "toString",
           "now",
+          "getSourceFiles",
+          "findRelevantSourceFiles",
           "map",
           "getFileCard",
+          "join",
           "stringify",
-          "chat",
+          "chatStream",
           "extractJSON"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "fb8fd7b3-3e04-43f5-a952-b370ff69ab8c",
-        "fileHash": "aa4f17e31cc3183f11ecd824df30fc66",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358372119,
+      "entities": [
+        {
+          "name": "ImplementationPlannerAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "src/agents/orchestrator.ts"
-      ],
-      "importance": 1
+      ]
     },
     "src/agents/orchestrator.ts": {
       "file": "src/agents/orchestrator.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 100,
+        "language": "TypeScript (TS)",
+        "lines": 559,
         "jsx": false,
-        "imports": 8,
-        "exports": 0,
+        "imports": 10,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2425,7 +5456,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "LLM, AST ve bilgi deposunu kullanarak ajanları yöneten orkestrasyon modülü."
+        "purpose": "../llm/client, ../intelligence/ast-bridge, ../knowledge/store kullanarak LeadOrchestrator iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2436,11 +5467,17 @@
           "src/agents/product-discovery.ts",
           "src/agents/solutions-architect.ts",
           "src/agents/implementation-planner.ts",
+          "src/agents/code-executor.ts",
+          "src/agents/code-healer.ts",
           "src/types/index.ts"
         ],
         "calls": [
           "cwd",
+          "round",
+          "max",
+          "min",
           "log",
+          "onProgress",
           "getRoutes",
           "createPRD",
           "savePRD",
@@ -2448,32 +5485,52 @@
           "saveADR",
           "createPlan",
           "savePlan",
+          "executePlan",
+          "warn",
           "runAllGates",
           "forEach",
-          "slice"
+          "filter",
+          "reduce",
+          "map",
+          "match",
+          "add",
+          "replace",
+          "some",
+          "includes",
+          "from",
+          "join",
+          "set",
+          "createSnapshot",
+          "healFile",
+          "entries",
+          "rollback",
+          "calculateConfidence"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "f30e40ac-94dd-4acf-a9c0-192c4936dd97",
-        "fileHash": "fd4562a435b84022e19485c161be1408",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358372961,
-      "importedBy": [
-        "src/cli.ts"
+      "entities": [
+        {
+          "name": "LeadOrchestrator",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
       ],
-      "importance": 1
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "src/cli.ts",
+        "src/mcp/server.ts",
+        "tools/serve-city.ts"
+      ]
     },
     "src/agents/product-discovery.ts": {
       "file": "src/agents/product-discovery.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 66,
+        "language": "TypeScript (TS)",
+        "lines": 73,
         "jsx": false,
         "imports": 2,
-        "exports": 0,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2484,7 +5541,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "src/llm/client.ts ve src/types/index.ts dosyalarını kullanan bir modül."
+        "purpose": "../llm/client, ../types kullanarak ProductDiscoveryAgent iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2496,31 +5553,31 @@
           "slice",
           "toString",
           "now",
-          "chat",
+          "chatStream",
           "extractJSON"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "1b9be7fa-9289-4395-92c5-f1cfbf999958",
-        "fileHash": "18b5da0ad13c1b5b570746414aaf483e",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358373767,
+      "entities": [
+        {
+          "name": "ProductDiscoveryAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "src/agents/orchestrator.ts"
-      ],
-      "importance": 1
+      ]
     },
-    "src/agents/solutions-architect.ts": {
-      "file": "src/agents/solutions-architect.ts",
+    "src/agents/prompt-refiner.ts": {
+      "file": "src/agents/prompt-refiner.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 84,
+        "language": "TypeScript (TS)",
+        "lines": 76,
         "jsx": false,
-        "imports": 3,
-        "exports": 0,
+        "imports": 1,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2531,7 +5588,52 @@
         "route": null
       },
       "semantic": {
-        "purpose": "client, ast-bridge ve tip tanımlamalarını kullanan mimari çözüm modülü."
+        "purpose": "../llm/client kullanarak PromptRefinerAgent iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/llm/client.ts"
+        ],
+        "calls": [
+          "replace",
+          "chat",
+          "slice",
+          "toLowerCase",
+          "extractJSON"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "PromptRefinerAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "tools/serve-city.ts"
+      ]
+    },
+    "src/agents/solutions-architect.ts": {
+      "file": "src/agents/solutions-architect.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 115,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "../llm/client, ../intelligence/ast-bridge, ../types kullanarak SolutionsArchitectAgent iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2546,32 +5648,36 @@
           "now",
           "getImpact",
           "push",
+          "getSourceFiles",
+          "findRelevantSourceFiles",
+          "join",
+          "map",
           "stringify",
           "from",
-          "chat",
+          "chatStream",
           "extractJSON"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "b4123115-f6da-4c5d-b9c0-8d85ee3a5b95",
-        "fileHash": "d234658199a53e16f27c01c2d968eb3b",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358374595,
+      "entities": [
+        {
+          "name": "SolutionsArchitectAgent",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "src/agents/orchestrator.ts"
-      ],
-      "importance": 1
+      ]
     },
     "src/cli.ts": {
       "file": "src/cli.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 117,
+        "language": "TypeScript (TS)",
+        "lines": 230,
         "jsx": false,
-        "imports": 4,
+        "imports": 6,
         "exports": 0,
         "functions": 1,
         "hooks": 0,
@@ -2583,10 +5689,12 @@
         "route": null
       },
       "semantic": {
-        "purpose": "Orkestrasyon, gate-runner, ast-bridge ve store bileşenlerini yöneten ana modül."
+        "purpose": "path, fs, ./agents/orchestrator kullanarak main iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
+          "path",
+          "fs",
           "src/agents/orchestrator.ts",
           "src/gates/gate-runner.ts",
           "src/intelligence/ast-bridge.ts",
@@ -2594,19 +5702,32 @@
         ],
         "calls": [
           "slice",
-          "log",
-          "trim",
-          "join",
+          "cwd",
+          "findIndex",
+          "resolve",
+          "splice",
+          "existsSync",
           "error",
           "exit",
+          "log",
+          "includes",
+          "filter",
+          "indexOf",
+          "map",
+          "split",
+          "trim",
+          "join",
           "executeWorkflow",
-          "runAllGates",
           "forEach",
+          "runAllGates",
           "getTraceability",
           "table",
-          "map",
           "queryTool",
           "getImpact",
+          "indexGraph",
+          "hasKnowledgeGraph",
+          "getRoutes",
+          "getSupabaseOverview",
           "catch",
           "main"
         ],
@@ -2620,19 +5741,12 @@
           "exported": false
         }
       ],
-      "identity": {
-        "analysisId": "34c9ec8c-7af5-40bf-907b-6c4e89c81507",
-        "fileHash": "4115c66b56d65f8402ff3ad3262298e3",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358375492,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
     "src/examples/bad-code.ts": {
       "file": "src/examples/bad-code.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 20,
         "jsx": false,
         "imports": 0,
@@ -2647,7 +5761,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "authenticateUser fonksiyonunu gerçekleştirmek."
+        "purpose": "authenticateUser iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [],
@@ -2662,23 +5776,16 @@
           "exported": true
         }
       ],
-      "identity": {
-        "analysisId": "6f0a2b45-4402-44e4-b385-3d0118c5427c",
-        "fileHash": "c7d9a32851d9d834d3634eb1f45c45d3",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358376092,
-      "importedBy": [],
-      "importance": 0
+      "importedBy": []
     },
     "src/gates/gate-runner.ts": {
       "file": "src/gates/gate-runner.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 251,
+        "language": "TypeScript (TS)",
+        "lines": 279,
         "jsx": false,
         "imports": 4,
-        "exports": 0,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2689,7 +5796,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "child_process, path ve fs kullanarak dosya işlemlerini yönetir."
+        "purpose": "child_process, path, fs kullanarak GateRunner iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2700,19 +5807,20 @@
         ],
         "calls": [
           "cwd",
+          "resolve",
           "join",
           "trim",
           "execSync",
           "now",
           "existsSync",
           "runCommand",
+          "includes",
           "map",
           "filter",
           "split",
           "test",
-          "includes",
-          "push",
           "slice",
+          "push",
           "verifyTypeScript",
           "verifyBlastRadius",
           "verifyTheme",
@@ -2724,28 +5832,30 @@
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "4a0c5c1e-c670-4f5a-9543-2e140caa9659",
-        "fileHash": "90a71b49e8d44bb513964e021e82f0cb",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358376825,
-      "importedBy": [
-        "src/agents/orchestrator.ts",
-        "src/cli.ts"
+      "entities": [
+        {
+          "name": "GateRunner",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
       ],
-      "importance": 2
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "src/agents/orchestrator.ts",
+        "src/cli.ts",
+        "src/mcp/server.ts"
+      ]
     },
     "src/intelligence/ast-bridge.ts": {
       "file": "src/intelligence/ast-bridge.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 154,
+        "language": "TypeScript (TS)",
+        "lines": 304,
         "jsx": false,
-        "imports": 4,
-        "exports": 0,
-        "functions": 0,
+        "imports": 5,
+        "exports": 1,
+        "functions": 1,
         "hooks": 0,
         "components": 0,
         "framework": "TypeScript",
@@ -2755,20 +5865,24 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs, path ve child_process kullanarak src/types/index.ts ile çalışan modül."
+        "purpose": "fs, path, child_process kullanarak ASTBridge, walk iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
           "fs",
           "path",
           "child_process",
+          "src/intelligence/indexer.ts",
           "src/types/index.ts"
         ],
         "calls": [
           "cwd",
+          "resolve",
           "join",
-          "existsSync",
+          "generate",
           "hasKnowledgeGraph",
+          "indexGraph",
+          "existsSync",
           "readFileSync",
           "parse",
           "trim",
@@ -2780,34 +5894,123 @@
           "split",
           "startsWith",
           "includes",
+          "test",
           "push",
-          "replace"
+          "replace",
+          "readdirSync",
+          "isDirectory",
+          "walk",
+          "relative",
+          "sort",
+          "slice",
+          "getSourceFiles",
+          "toLowerCase",
+          "has",
+          "endsWith",
+          "getFileContent"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "078cfeb8-4c97-4d06-9be3-4827b53763ec",
-        "fileHash": "9a5fb73df82d5bd3f75c8e7bef989406",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358377681,
+      "entities": [
+        {
+          "name": "ASTBridge",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
       "importedBy": [
+        "apps/studio/server/index.ts",
         "src/agents/implementation-planner.ts",
         "src/agents/orchestrator.ts",
         "src/agents/solutions-architect.ts",
-        "src/cli.ts"
-      ],
-      "importance": 4
+        "src/cli.ts",
+        "src/mcp/server.ts"
+      ]
     },
-    "src/knowledge/store.ts": {
-      "file": "src/knowledge/store.ts",
+    "src/intelligence/ast-path-resolver.ts": {
+      "file": "src/intelligence/ast-path-resolver.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 191,
+        "language": "TypeScript (TS)",
+        "lines": 172,
+        "jsx": false,
+        "imports": 2,
+        "exports": 1,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path kullanarak ASTPathResolver, hasNamedExport iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "existsSync",
+          "endsWith",
+          "replace",
+          "dirname",
+          "resolve",
+          "from",
+          "matchAll",
+          "trim",
+          "startsWith",
+          "resolveFileExists",
+          "relative",
+          "toLowerCase",
+          "basename",
+          "find",
+          "readFileSync",
+          "test",
+          "hasNamedExport",
+          "includes",
+          "push",
+          "join",
+          "map"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "ASTPathResolver",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "hasNamedExport",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "tests/test-path-and-integrator.test.ts"
+      ]
+    },
+    "src/intelligence/behavioral-integrity.ts": {
+      "file": "src/intelligence/behavioral-integrity.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 258,
         "jsx": false,
         "imports": 3,
-        "exports": 0,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2818,7 +6021,741 @@
         "route": null
       },
       "semantic": {
-        "purpose": "fs ve path kullanarak src/types/index.ts ile çalışan dosya yöneticisi."
+        "purpose": "child_process, fs, path kullanarak BehavioralIntegrityEngine iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "child_process",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "cwd",
+          "resolve",
+          "existsSync",
+          "readdirSync",
+          "join",
+          "statSync",
+          "isDirectory",
+          "hasTestFiles",
+          "test",
+          "parse",
+          "readFileSync",
+          "includes",
+          "now",
+          "detectRunner",
+          "runContractSmoke",
+          "runAutomatedTests",
+          "execSync",
+          "parseTestOutput",
+          "push",
+          "match",
+          "parseInt",
+          "split",
+          "trim",
+          "startsWith",
+          "replace",
+          "slice",
+          "filter",
+          "max"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "BehavioralIntegrityEngine",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "scripts/test-behavioral-and-semantic.ts",
+        "src/agents/code-healer.ts",
+        "src/intelligence/transactional-patch-engine.ts",
+        "src/intelligence/transactional-workspace.ts"
+      ]
+    },
+    "src/intelligence/code-integrator.ts": {
+      "file": "src/intelligence/code-integrator.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 260,
+        "jsx": false,
+        "imports": 1,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "./surgical-patch kullanarak SmartCodeIntegrator iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/surgical-patch.ts"
+        ],
+        "calls": [
+          "trim",
+          "split",
+          "hasPlaceholders",
+          "includes",
+          "parseHunks",
+          "applyHunks",
+          "test",
+          "indexOf",
+          "match",
+          "search",
+          "findMatchingClosingBrace",
+          "slice",
+          "preserveMissingImports",
+          "some",
+          "push",
+          "join"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "SmartCodeIntegrator",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "tests/test-path-and-integrator.test.ts"
+      ]
+    },
+    "src/intelligence/fault-injector.ts": {
+      "file": "src/intelligence/fault-injector.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 310,
+        "jsx": false,
+        "imports": 4,
+        "exports": 1,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "./transactional-workspace, fs, path kullanarak FaultInjectionFramework, scan iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "src/intelligence/transactional-workspace.ts",
+          "fs",
+          "path",
+          "fs"
+        ],
+        "calls": [
+          "existsSync",
+          "mkdirSync",
+          "entries",
+          "join",
+          "writeFileSync",
+          "readdirSync",
+          "statSync",
+          "require",
+          "isDirectory",
+          "scan",
+          "replace",
+          "readFileSync",
+          "keys",
+          "captureDiskState",
+          "executeTransaction",
+          "recoverCrash",
+          "verifyAtomicityInvariant",
+          "hash",
+          "map",
+          "from",
+          "all",
+          "now",
+          "startsWith",
+          "runChaosIteration",
+          "push",
+          "runConcurrencyHammer"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "FaultInjectionFramework",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "scan",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "scripts/run-chaos-suite.ts"
+      ]
+    },
+    "src/intelligence/indexer.ts": {
+      "file": "src/intelligence/indexer.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 459,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 2,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "typescript, fs, path kullanarak ASTIndexer, walk, visit iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "typescript",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "cwd",
+          "resolve",
+          "join",
+          "readdirSync",
+          "has",
+          "isDirectory",
+          "walk",
+          "isFile",
+          "extname",
+          "replace",
+          "relative",
+          "push",
+          "sort",
+          "startsWith",
+          "dirname",
+          "slice",
+          "readFileSync",
+          "toLowerCase",
+          "createSourceFile",
+          "isImportDeclaration",
+          "isExportDeclaration",
+          "isExportAssignment",
+          "isFunctionDeclaration",
+          "some",
+          "toUpperCase",
+          "isVariableStatement",
+          "isIdentifier",
+          "isArrowFunction",
+          "isFunctionExpression",
+          "isClassDeclaration",
+          "isCallExpression",
+          "isStringLiteral",
+          "add",
+          "isPropertyAccessExpression",
+          "isJsxElement",
+          "getText",
+          "isJsxSelfClosingElement",
+          "forEachChild",
+          "visit",
+          "map",
+          "resolveImport",
+          "includes",
+          "basename",
+          "endsWith",
+          "split",
+          "from",
+          "now",
+          "scanFiles",
+          "forEach",
+          "onProgress",
+          "analyzeFile",
+          "set",
+          "existsSync",
+          "mkdirSync",
+          "writeFileSync",
+          "stringify",
+          "keys"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "ASTIndexer",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "walk",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "visit",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "src/intelligence/ast-bridge.ts",
+        "src/mcp/server.ts"
+      ]
+    },
+    "src/intelligence/model-arena.ts": {
+      "file": "src/intelligence/model-arena.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 459,
+        "jsx": false,
+        "imports": 1,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "typescript kullanarak ModelArena iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "typescript"
+        ],
+        "calls": [
+          "now",
+          "fetch",
+          "stringify",
+          "text",
+          "getReader",
+          "read",
+          "decode",
+          "split",
+          "pop",
+          "trim",
+          "parse",
+          "startsWith",
+          "slice",
+          "max",
+          "ceil",
+          "parseFloat",
+          "toFixed",
+          "replace",
+          "match",
+          "endsWith",
+          "createSourceFile",
+          "map",
+          "isExportAssignment",
+          "add",
+          "isVariableStatement",
+          "some",
+          "getText",
+          "isFunctionDeclaration",
+          "isClassDeclaration",
+          "isTypeAliasDeclaration",
+          "isInterfaceDeclaration",
+          "filter",
+          "has",
+          "push",
+          "join",
+          "includes",
+          "round",
+          "reduce",
+          "min",
+          "sort"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "ModelArena",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "scripts/run-model-arena.ts"
+      ]
+    },
+    "src/intelligence/patch-integrity.ts": {
+      "file": "src/intelligence/patch-integrity.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 492,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 2,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "typescript, fs, path kullanarak PatchIntegrityMonitor, visit, scanDir iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "typescript",
+          "fs",
+          "path"
+        ],
+        "calls": [
+          "cwd",
+          "resolve",
+          "join",
+          "existsSync",
+          "readFileSync",
+          "fingerprintContent",
+          "split",
+          "trim",
+          "startsWith",
+          "test",
+          "endsWith",
+          "createSourceFile",
+          "map",
+          "isAsExpression",
+          "isFunctionDeclaration",
+          "some",
+          "getText",
+          "push",
+          "isVariableStatement",
+          "isIdentifier",
+          "isArrowFunction",
+          "isFunctionExpression",
+          "isClassDeclaration",
+          "isInterfaceDeclaration",
+          "isTypeAliasDeclaration",
+          "isExportDeclaration",
+          "isNamedExports",
+          "forEachChild",
+          "visit",
+          "byteLength",
+          "replace",
+          "basename",
+          "readdirSync",
+          "statSync",
+          "isDirectory",
+          "scanDir",
+          "checkFileImports",
+          "includes",
+          "isImportDeclaration",
+          "isNamedImports",
+          "relative",
+          "max",
+          "abs",
+          "filter",
+          "values",
+          "match",
+          "findCrossFileImportViolations"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "PatchIntegrityMonitor",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "visit",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "scanDir",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": [
+        "scripts/test-behavioral-and-semantic.ts",
+        "scripts/test-patch-integrity.ts",
+        "src/agents/code-healer.ts",
+        "src/intelligence/transactional-patch-engine.ts",
+        "src/intelligence/transactional-workspace.ts"
+      ]
+    },
+    "src/intelligence/surgical-patch.ts": {
+      "file": "src/intelligence/surgical-patch.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 185,
+        "jsx": false,
+        "imports": 0,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "SurgicalPatchEngine iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [],
+        "calls": [
+          "replace",
+          "exec",
+          "push",
+          "includes",
+          "trim",
+          "applyWhitespaceTolerant",
+          "split",
+          "filter",
+          "join",
+          "slice",
+          "trimEnd",
+          "map",
+          "has"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "SurgicalPatchEngine",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "src/agents/code-executor.ts",
+        "src/intelligence/code-integrator.ts"
+      ]
+    },
+    "src/intelligence/transactional-patch-engine.ts": {
+      "file": "src/intelligence/transactional-patch-engine.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 383,
+        "jsx": false,
+        "imports": 5,
+        "exports": 2,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "crypto, fs, path kullanarak PatchTransaction, TransactionalPatchEngine iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "crypto",
+          "fs",
+          "path",
+          "src/intelligence/patch-integrity.ts",
+          "src/intelligence/behavioral-integrity.ts"
+        ],
+        "calls": [
+          "join",
+          "existsSync",
+          "readFileSync",
+          "hash",
+          "set",
+          "entries",
+          "stage",
+          "from",
+          "keys",
+          "now",
+          "push",
+          "fingerprintContent",
+          "evaluate",
+          "match",
+          "has",
+          "captureBaseline",
+          "writeFileSync",
+          "rollbackApplied",
+          "evaluateRegression",
+          "customValidator",
+          "get",
+          "unlinkSync",
+          "error",
+          "digest",
+          "update",
+          "createHash",
+          "cwd",
+          "resolve",
+          "slice",
+          "toString",
+          "random",
+          "beginTransaction",
+          "operation",
+          "commit"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "PatchTransaction",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "TransactionalPatchEngine",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "scripts/test-transactional-patch.ts"
+      ]
+    },
+    "src/intelligence/transactional-workspace.ts": {
+      "file": "src/intelligence/transactional-workspace.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 637,
+        "jsx": false,
+        "imports": 5,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "crypto, fs, path kullanarak TransactionalWorkspaceEngine iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "crypto",
+          "fs",
+          "path",
+          "src/intelligence/patch-integrity.ts",
+          "src/intelligence/behavioral-integrity.ts"
+        ],
+        "calls": [
+          "cwd",
+          "resolve",
+          "join",
+          "ensureStorage",
+          "existsSync",
+          "mkdirSync",
+          "digest",
+          "update",
+          "createHash",
+          "openSync",
+          "writeSync",
+          "fsyncSync",
+          "closeSync",
+          "stringify",
+          "split",
+          "trim",
+          "readFileSync",
+          "parse",
+          "set",
+          "entries",
+          "warn",
+          "unlinkSync",
+          "writeDurable",
+          "error",
+          "logWAL",
+          "toISOString",
+          "push",
+          "log",
+          "now",
+          "slice",
+          "toString",
+          "random",
+          "hash",
+          "fingerprintContent",
+          "evaluate",
+          "map",
+          "captureBaseline",
+          "includes",
+          "startsWith",
+          "rollbackFiles",
+          "evaluateRegression",
+          "customValidator",
+          "findCommittedTransaction",
+          "reverse",
+          "from",
+          "values",
+          "has"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "TransactionalWorkspaceEngine",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
+      "importedBy": [
+        "apps/studio/server/index.ts",
+        "scripts/test-stress-integrity.ts",
+        "scripts/test-transactional-workspace.ts",
+        "src/intelligence/fault-injector.ts"
+      ]
+    },
+    "src/knowledge/store.ts": {
+      "file": "src/knowledge/store.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 191,
+        "jsx": false,
+        "imports": 3,
+        "exports": 1,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "fs, path, ../types kullanarak KnowledgeStore iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
@@ -2849,27 +6786,27 @@
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "821ea71e-0ac1-46cd-917f-434f93e60247",
-        "fileHash": "5e15057951c3baaf2c6ddcca4d9523a0",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358378500,
+      "entities": [
+        {
+          "name": "KnowledgeStore",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
         "src/agents/orchestrator.ts",
         "src/cli.ts"
-      ],
-      "importance": 2
+      ]
     },
     "src/llm/client.ts": {
       "file": "src/llm/client.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 136,
+        "language": "TypeScript (TS)",
+        "lines": 472,
         "jsx": false,
-        "imports": 0,
-        "exports": 0,
+        "imports": 1,
+        "exports": 1,
         "functions": 0,
         "hooks": 0,
         "components": 0,
@@ -2880,47 +6817,241 @@
         "route": null
       },
       "semantic": {
-        "purpose": "Dosya içerisinde herhangi bir bileşen, hook veya entity bulunmamaktadır."
+        "purpose": "./model-resilience-layer kullanarak SharedLLMClient iş mantığını yöneten modül."
       },
       "graph": {
-        "dependencies": [],
+        "dependencies": [
+          "src/llm/model-resilience-layer.ts"
+        ],
         "calls": [
+          "getInstance",
+          "includes",
+          "onStatusChange",
+          "log",
+          "fetch",
+          "timeout",
           "callOllama",
           "callOpenAICompatible",
+          "callOllamaStream",
+          "callOpenAICompatibleStream",
+          "some",
+          "map",
           "replace",
-          "fetch",
           "stringify",
           "text",
           "json",
           "warn",
-          "match",
-          "parse",
+          "getReader",
+          "read",
+          "decode",
+          "split",
+          "pop",
           "trim",
+          "parse",
+          "onToken",
+          "chat",
+          "add",
+          "match",
+          "ceil",
+          "parseFloat",
+          "find",
+          "has",
+          "notifyStatus",
+          "isOllamaAlive",
+          "setTimeout",
+          "now",
+          "reportOutcome",
+          "getTierForModel",
+          "startsWith",
+          "slice",
           "indexOf",
-          "lastIndexOf",
-          "slice"
+          "lastIndexOf"
         ],
         "renders": []
       },
-      "entities": [],
-      "identity": {
-        "analysisId": "944b9096-29b1-417c-bf78-ddcc7d7f3637",
-        "fileHash": "04dc8088883890c6a327bb3b7e62e26b",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358379226,
+      "entities": [
+        {
+          "name": "SharedLLMClient",
+          "type": "class",
+          "async": false,
+          "exported": true
+        }
+      ],
       "importedBy": [
+        "apps/studio/server/index.ts",
+        "src/agents/code-executor.ts",
+        "src/agents/code-healer.ts",
         "src/agents/implementation-planner.ts",
         "src/agents/orchestrator.ts",
         "src/agents/product-discovery.ts",
+        "src/agents/prompt-refiner.ts",
         "src/agents/solutions-architect.ts"
+      ]
+    },
+    "src/llm/model-resilience-layer.ts": {
+      "file": "src/llm/model-resilience-layer.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 386,
+        "jsx": false,
+        "imports": 2,
+        "exports": 1,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "child_process, typescript kullanarak ModelResilienceLayer, findDeepestSafeNode iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "child_process",
+          "typescript"
+        ],
+        "calls": [
+          "initProviders",
+          "detectGPU",
+          "set",
+          "execSync",
+          "map",
+          "split",
+          "trim",
+          "parseInt",
+          "now",
+          "updateCircuitBreakers",
+          "get",
+          "round",
+          "warn",
+          "max",
+          "ceil",
+          "replace",
+          "endsWith",
+          "createSourceFile",
+          "getEnd",
+          "filter",
+          "isSourceFile",
+          "isBlock",
+          "isVariableStatement",
+          "isArrowFunction",
+          "isFunctionExpression",
+          "getText",
+          "isFunctionDeclaration",
+          "isMethodDeclaration",
+          "isTryStatement",
+          "push",
+          "isIfStatement",
+          "isClassDeclaration",
+          "findDeepestSafeNode",
+          "slice",
+          "pop",
+          "trimEnd",
+          "trimStart",
+          "delete"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "ModelResilienceLayer",
+          "type": "class",
+          "async": false,
+          "exported": true
+        },
+        {
+          "name": "findDeepestSafeNode",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
       ],
-      "importance": 4
+      "importedBy": [
+        "scripts/test-model-resilience.ts",
+        "src/llm/client.ts"
+      ]
+    },
+    "src/mcp/server.ts": {
+      "file": "src/mcp/server.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 242,
+        "jsx": false,
+        "imports": 9,
+        "exports": 0,
+        "functions": 2,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "@modelcontextprotocol/sdk/server/mcp.js, @modelcontextprotocol/sdk/server/stdio.js, zod kullanarak getRepo, main iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "@modelcontextprotocol/sdk/server/mcp.js",
+          "@modelcontextprotocol/sdk/server/stdio.js",
+          "zod",
+          "path",
+          "fs",
+          "src/agents/orchestrator.ts",
+          "src/gates/gate-runner.ts",
+          "src/intelligence/ast-bridge.ts",
+          "src/intelligence/indexer.ts"
+        ],
+        "calls": [
+          "resolve",
+          "cwd",
+          "existsSync",
+          "tool",
+          "describe",
+          "optional",
+          "string",
+          "getRepo",
+          "generate",
+          "stringify",
+          "runAllGates",
+          "getImpact",
+          "enum",
+          "queryTool",
+          "getSupabaseOverview",
+          "array",
+          "executeWorkflow",
+          "connect",
+          "error",
+          "catch",
+          "main",
+          "exit"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "getRepo",
+          "type": "function",
+          "async": false,
+          "exported": false
+        },
+        {
+          "name": "main",
+          "type": "function",
+          "async": true,
+          "exported": false
+        }
+      ],
+      "importedBy": []
     },
     "src/types/index.ts": {
       "file": "src/types/index.ts",
       "objective": {
-        "language": "TypeScript",
+        "language": "TypeScript (TS)",
         "lines": 108,
         "jsx": false,
         "imports": 0,
@@ -2935,7 +7066,7 @@
         "route": null
       },
       "semantic": {
-        "purpose": "Dosya herhangi bir entity, hook veya import içermemektedir."
+        "purpose": "index.ts iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [],
@@ -2943,13 +7074,9 @@
         "renders": []
       },
       "entities": [],
-      "identity": {
-        "analysisId": "d8124e51-fcbc-46e5-a4f6-536ed41c85d4",
-        "fileHash": "6086b75901fcec47f614540cd94bcaa0",
-        "gitCommit": "unknown"
-      },
-      "analyzedAt": 1792358379931,
       "importedBy": [
+        "src/agents/code-executor.ts",
+        "src/agents/code-healer.ts",
         "src/agents/implementation-planner.ts",
         "src/agents/orchestrator.ts",
         "src/agents/product-discovery.ts",
@@ -2957,16 +7084,15 @@
         "src/gates/gate-runner.ts",
         "src/intelligence/ast-bridge.ts",
         "src/knowledge/store.ts"
-      ],
-      "importance": 7
+      ]
     },
-    "tools/serve-city.ts": {
-      "file": "tools/serve-city.ts",
+    "tests/test-path-and-integrator.test.ts": {
+      "file": "tests/test-path-and-integrator.test.ts",
       "objective": {
-        "language": "TypeScript",
-        "lines": 52,
+        "language": "TypeScript (TS)",
+        "lines": 162,
         "jsx": false,
-        "imports": 1,
+        "imports": 3,
         "exports": 0,
         "functions": 0,
         "hooks": 0,
@@ -2978,29 +7104,126 @@
         "route": null
       },
       "semantic": {
-        "purpose": "Path modülünü kullanarak servis işlemleri gerçekleştirir."
+        "purpose": "bun:test, ../src/intelligence/ast-path-resolver, ../src/intelligence/code-integrator kullanarak test-path-and-integrator.test.ts iş mantığını yöneten modül."
       },
       "graph": {
         "dependencies": [
+          "bun:test",
+          "src/intelligence/ast-path-resolver.ts",
+          "src/intelligence/code-integrator.ts"
+        ],
+        "calls": [
+          "describe",
+          "repeat",
+          "it",
+          "integrate",
+          "toBe",
+          "expect",
+          "toContain",
+          "normalizeImports",
+          "toBeGreaterThan",
+          "trim"
+        ],
+        "renders": []
+      },
+      "entities": [],
+      "importedBy": []
+    },
+    "tools/architecture-3d/server.js": {
+      "file": "tools/architecture-3d/server.js",
+      "objective": {
+        "language": "JavaScript",
+        "lines": 42,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 0,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
+      },
+      "semantic": {
+        "purpose": "http, fs, path kullanarak server.js iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "http",
+          "fs",
           "path"
         ],
         "calls": [
+          "require",
+          "createServer",
           "join",
-          "serve",
-          "file",
+          "readFile",
+          "writeHead",
+          "end",
+          "listen",
           "log"
         ],
         "renders": []
       },
       "entities": [],
-      "identity": {
-        "analysisId": "77c7b93f-4056-40b0-b508-e0c1e5301fa4",
-        "fileHash": "ce271f16711ddf29a3024c0a4632c396",
-        "gitCommit": "unknown"
+      "importedBy": []
+    },
+    "tools/serve-city.ts": {
+      "file": "tools/serve-city.ts",
+      "objective": {
+        "language": "TypeScript (TS)",
+        "lines": 138,
+        "jsx": false,
+        "imports": 3,
+        "exports": 0,
+        "functions": 1,
+        "hooks": 0,
+        "components": 0,
+        "framework": "TypeScript",
+        "isRoute": false,
+        "isLayout": false,
+        "isDynamic": false,
+        "route": null
       },
-      "analyzedAt": 1792363563893,
-      "importedBy": [],
-      "importance": 0
+      "semantic": {
+        "purpose": "path, ../src/agents/prompt-refiner, ../src/agents/orchestrator kullanarak send iş mantığını yöneten modül."
+      },
+      "graph": {
+        "dependencies": [
+          "path",
+          "src/agents/prompt-refiner.ts",
+          "src/agents/orchestrator.ts"
+        ],
+        "calls": [
+          "join",
+          "serve",
+          "json",
+          "refinePrompt",
+          "get",
+          "enqueue",
+          "encode",
+          "stringify",
+          "executeWorkflow",
+          "send",
+          "close",
+          "file",
+          "startsWith",
+          "replace",
+          "log"
+        ],
+        "renders": []
+      },
+      "entities": [
+        {
+          "name": "send",
+          "type": "function",
+          "async": false,
+          "exported": false
+        }
+      ],
+      "importedBy": []
     }
   }
 }

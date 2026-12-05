@@ -19,6 +19,31 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* Global Custom Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 body, html, #root {
@@ -1093,8 +1118,14 @@ body, html, #root {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   margin-bottom: 8px;
+  scrollbar-width: none; /* Firefox: çirkin çubuğu gizle */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.mode-suggestions-row::-webkit-scrollbar {
+  display: none; /* Chrome/Safari: yatay beyaz çirkin çubuğu tamamen gizle */
 }
 
 .mode-suggestion-chip {

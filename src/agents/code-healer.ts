@@ -131,7 +131,7 @@ Return the complete, corrected code with all gate errors fixed now:`;
       const integrity = monitor.evaluate(preFingerprint, postFingerprint);
 
       if (!integrity.passed) {
-        console.warn(`  \x1b[31m✖ [CodeHealer] Patch Integrity Monitor REJECTED patch for ${filePath}!\x1b[0m`);
+        console.warn(`  \x1b[31m[FAIL] [CodeHealer] Patch Integrity Monitor REJECTED patch for ${filePath}!\x1b[0m`);
         console.warn(`    İhlaller: ${integrity.violations.join(" | ")}`);
         return {
           healed: false,
@@ -152,7 +152,7 @@ Return the complete, corrected code with all gate errors fixed now:`;
       if (!behavioralReport.passed) {
         // Rollback immediately to prevent behavioral corruption
         writeFileSync(fullPath, currentCode, "utf-8");
-        console.warn(`  \x1b[31m✖ [CodeHealer] Behavioral Regression detected! Rolling back ${filePath}!\x1b[0m`);
+        console.warn(`  \x1b[31m[FAIL] [CodeHealer] Behavioral Regression detected! Rolling back ${filePath}!\x1b[0m`);
         console.warn(`    Gerilemeler: ${behavioralReport.regressionsDetected.join(" | ")}`);
 
         return {
@@ -165,7 +165,7 @@ Return the complete, corrected code with all gate errors fixed now:`;
         };
       }
 
-      console.log(`  \x1b[32m✔ [CodeHealer] Applied surgical patch to ${filePath} (${cleanedCode.length} bytes, AST Integrity PASSED, Zero Regression PASSED)\x1b[0m`);
+      console.log(`  \x1b[32m[OK] [CodeHealer] Applied surgical patch to ${filePath} (${cleanedCode.length} bytes, AST Integrity PASSED, Zero Regression PASSED)\x1b[0m`);
 
       return {
         healed: true,
@@ -175,7 +175,7 @@ Return the complete, corrected code with all gate errors fixed now:`;
         behavioral: behavioralReport,
       };
     } catch (err: any) {
-      console.error(`  \x1b[31m✖ [CodeHealer] Healing failed: ${err.message}\x1b[0m`);
+      console.error(`  \x1b[31m[FAIL] [CodeHealer] Healing failed: ${err.message}\x1b[0m`);
       return {
         healed: false,
         filePath,

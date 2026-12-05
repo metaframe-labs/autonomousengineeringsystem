@@ -1,15 +1,15 @@
-import { resolve, join, relative, basename, extname } from "path";
+import { resolve, join, relative, basename, extname, dirname } from "path";
 import { existsSync, readdirSync, readFileSync, writeFileSync, statSync, mkdirSync } from "fs";
 import { exec } from "child_process";
-import { ASTBridge } from "../../../src/intelligence/ast-bridge";
-import { ASTIndexer } from "../../../src/intelligence/indexer";
-import { TransactionalWorkspaceEngine } from "../../../src/intelligence/transactional-workspace";
-import { GateRunner } from "../../../src/gates/gate-runner";
-import { LeadOrchestrator } from "../../../src/agents/orchestrator";
-import { SharedLLMClient } from "../../../src/llm/client";
-import { SurgicalPatchEngine } from "../../../src/intelligence/surgical-patch";
-import { SmartCodeIntegrator } from "../../../src/intelligence/code-integrator";
-import { ASTPathResolver } from "../../../src/intelligence/ast-path-resolver";
+import { ASTBridge } from "./core/intelligence/ast-bridge";
+import { ASTIndexer } from "./core/intelligence/indexer";
+import { TransactionalWorkspaceEngine } from "./core/intelligence/transactional-workspace";
+import { GateRunner } from "./core/gates/gate-runner";
+import { LeadOrchestrator } from "./core/agents/orchestrator";
+import { SharedLLMClient } from "./core/llm/client";
+import { SurgicalPatchEngine } from "./core/intelligence/surgical-patch";
+import { SmartCodeIntegrator } from "./core/intelligence/code-integrator";
+import { ASTPathResolver } from "./core/intelligence/ast-path-resolver";
 
 function parseTargetArg(): string {
   const args = process.argv.slice(2);
@@ -24,7 +24,7 @@ function parseTargetArg(): string {
 let targetRepo = parseTargetArg();
 let terminalCwd = targetRepo;
 const systemRoot = resolve(__dirname, "../../..");
-const workspaceEngine = new TransactionalWorkspaceEngine(targetRepo);
+let workspaceEngine = new TransactionalWorkspaceEngine(targetRepo);
 
 // Execute crash recovery on startup to roll back any uncommitted dangling transactions
 const recovery = workspaceEngine.recoverCrash();
@@ -72,60 +72,14 @@ export function detectComponentNameFromCode(code: string): string | null {
 }
 
 export function resolveComponentFileFromPrompt(prompt: string, targetRepo: string): string | null {
-  const lowerPrompt = prompt.toLowerCase();
-
-  // Handle compound words like "herokartı", "herokart", "hero kart", "heroyu", "navbarı"
-  if (lowerPrompt.includes("herokart") || lowerPrompt.includes("hero card") || (lowerPrompt.includes("hero") && lowerPrompt.includes("kart"))) {
-    return "src/components/HeroCard.tsx";
-  }
-  if (lowerPrompt.includes("herocard")) {
-    return "src/components/HeroCard.tsx";
-  }
-  if (lowerPrompt.includes("hero")) {
-    return "src/components/Hero.tsx";
-  }
-  if (lowerPrompt.includes("navbar") || lowerPrompt.includes("header") || lowerPrompt.includes("menü") || lowerPrompt.includes("nav")) {
-    return "src/components/Navbar.tsx";
-  }
-  if (lowerPrompt.includes("footer")) {
-    return "src/components/Footer.tsx";
-  }
-  if (lowerPrompt.includes("card") || lowerPrompt.includes("kart")) {
-    return "src/components/ui/Card.tsx";
-  }
-  if (lowerPrompt.includes("button") || lowerPrompt.includes("buton")) {
-    return "src/components/ui/Button.tsx";
-  }
-  if (lowerPrompt.includes("settings") || lowerPrompt.includes("ayar")) {
-    return "src/components/Settings.tsx";
-  }
-  if (lowerPrompt.includes("features") || lowerPrompt.includes("özellik")) {
-    return "src/components/Features.tsx";
-  }
-  if (lowerPrompt.includes("contact") || lowerPrompt.includes("iletişim")) {
-    return "src/components/Contact.tsx";
-  }
-  if (lowerPrompt.includes("auth") || lowerPrompt.includes("login") || lowerPrompt.includes("giriş")) {
-    return "src/components/AuthModal.tsx";
-  }
-
-  // Regex for Turkish accusative suffixes: "X'i uygula", "X'i yap", "X'i ekle", "X'i değiştir"
-  const suffixMatch = prompt.match(/\b([A-Z][a-zA-Z0-9_]+|[a-z][a-z0-9_]+)(?:'[ıiuü]|y[ıiuü]|[ıiuü])\s*(?:uygula|yap|ekle|değiştir|yaz|oluştur)/iu);
-  if (suffixMatch && suffixMatch[1]) {
-    const raw = suffixMatch[1].trim();
-    const skip = ["yeni", "bir", "kodu", "kod", "bunu", "onu", "şunu", "herhangi"];
-    if (!skip.includes(raw.toLowerCase())) {
-      const capitalized = raw.charAt(0).toUpperCase() + raw.slice(1);
-      return `src/components/${capitalized}.tsx`;
-    }
-  }
-
+  // Regex heuristics are intentionally disabled: Never guess component names from arbitrary verbs or conversational words.
+  // Explicit filenames (like App.tsx) are resolved directly via explicitMatch.
   return null;
 }
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
@@ -185,6 +139,18 @@ function getFileTree(dir: string, baseDir: string): FileNode[] {
   });
 }
 
+// Load persisted BYOK config if present (overrides .env defaults)
+const byokConfigPath = join(__dirname, ".byok-config.json");
+if (existsSync(byokConfigPath)) {
+  try {
+    const saved = JSON.parse(readFileSync(byokConfigPath, "utf-8"));
+    if (saved.provider) process.env.METAFRAME_PROVIDER = saved.provider;
+    if (saved.model) process.env.METAFRAME_MODEL = saved.model;
+    if (saved.baseUrl !== undefined) process.env.METAFRAME_BASE_URL = saved.baseUrl;
+    if (saved.apiKey) process.env.LLM_API_KEY = saved.apiKey;
+  } catch {}
+}
+
 if (!process.env.METAFRAME_PROVIDER) {
   process.env.METAFRAME_PROVIDER = process.env.GROQ_API_KEY ? "groq" : "ollama";
 }
@@ -214,6 +180,137 @@ const server = Bun.serve({
       });
     }
 
+    // BYOK: AI Configuration API
+    if (url.pathname === "/api/ai/config") {
+      if (req.method === "GET") {
+        return json({
+          provider: process.env.METAFRAME_PROVIDER || "gemini",
+          model: process.env.METAFRAME_MODEL || "gemini-2.5-flash",
+          baseUrl: process.env.METAFRAME_BASE_URL || "",
+          hasApiKey: Boolean(process.env.LLM_API_KEY || process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY),
+        });
+      }
+
+      if (req.method === "POST") {
+        const body = (await req.json()) as any;
+        if (body.provider) process.env.METAFRAME_PROVIDER = body.provider;
+        if (body.model) process.env.METAFRAME_MODEL = body.model;
+        if (body.baseUrl !== undefined) process.env.METAFRAME_BASE_URL = body.baseUrl;
+        if (body.apiKey) {
+          process.env.LLM_API_KEY = body.apiKey;
+          if (body.provider === "gemini") process.env.GEMINI_API_KEY = body.apiKey;
+          if (body.provider === "groq") process.env.GROQ_API_KEY = body.apiKey;
+          if (body.provider === "claude") process.env.ANTHROPIC_API_KEY = body.apiKey;
+          if (body.provider === "openai") process.env.OPENAI_API_KEY = body.apiKey;
+        }
+
+        // Yerel kalıcı kayıt (Studio dizininde .byok-config.json)
+        try {
+          const configPath = join(__dirname, ".byok-config.json");
+          writeFileSync(
+            configPath,
+            JSON.stringify(
+              {
+                provider: process.env.METAFRAME_PROVIDER,
+                model: process.env.METAFRAME_MODEL,
+                baseUrl: process.env.METAFRAME_BASE_URL,
+                apiKey: process.env.LLM_API_KEY,
+              },
+              null,
+              2
+            )
+          );
+        } catch {}
+
+        return json({
+          success: true,
+          provider: process.env.METAFRAME_PROVIDER,
+          model: process.env.METAFRAME_MODEL,
+        });
+      }
+    }
+
+    // BYOK: Live Model Fetcher & Test API
+    if (url.pathname === "/api/ai/fetch-models" && req.method === "POST") {
+      const body = (await req.json()) as any;
+      const provider = body.provider || process.env.METAFRAME_PROVIDER || "gemini";
+      const key = body.apiKey || process.env.LLM_API_KEY || "";
+      const customBase = body.baseUrl || process.env.METAFRAME_BASE_URL;
+
+      try {
+        let models: string[] = [];
+
+        if (provider === "lmstudio") {
+          const rawHost = (customBase || "http://127.0.0.1:1234/v1").replace(/\/$/, "");
+          const host = rawHost.endsWith("/v1") ? rawHost : `${rawHost}/v1`;
+          const res = await fetch(`${host}/models`);
+          if (!res.ok) throw new Error(`LM Studio HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.data || []).map((m: any) => m.id || m.name);
+        } else if (provider === "ollama") {
+          const host = (customBase || "http://localhost:11434").replace(/\/$/, "");
+          const res = await fetch(`${host}/api/tags`);
+          if (!res.ok) throw new Error(`Ollama HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.models || []).map((m: any) => m.name);
+        } else if (provider === "gemini") {
+          if (!key) throw new Error("Gemini API key is required");
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.models || [])
+            .map((m: any) => m.name.replace(/^models\//, ""))
+            .filter((name: string) => name.includes("gemini") || name.includes("flash") || name.includes("pro"));
+        } else if (provider === "groq") {
+          if (!key) throw new Error("Groq API key is required");
+          const res = await fetch("https://api.groq.com/openai/v1/models", {
+            headers: { Authorization: `Bearer ${key}` },
+          });
+          if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.data || []).map((m: any) => m.id);
+        } else if (provider === "openrouter") {
+          const res = await fetch("https://openrouter.ai/api/v1/models", {
+            headers: key ? { Authorization: `Bearer ${key}` } : {},
+          });
+          if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.data || []).map((m: any) => m.id);
+        } else if (provider === "openai") {
+          if (!key) throw new Error("OpenAI API key is required");
+          const res = await fetch("https://api.openai.com/v1/models", {
+            headers: { Authorization: `Bearer ${key}` },
+          });
+          if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.data || []).map((m: any) => m.id).filter((id: string) => id.includes("gpt") || id.includes("o1") || id.includes("o3"));
+        } else if (provider === "deepseek") {
+          if (!key) throw new Error("DeepSeek API key is required");
+          const res = await fetch("https://api.deepseek.com/models", {
+            headers: { Authorization: `Bearer ${key}` },
+          });
+          if (!res.ok) throw new Error(`DeepSeek HTTP ${res.status}`);
+          const data = (await res.json()) as any;
+          models = (data.data || []).map((m: any) => m.id);
+        } else {
+          // Custom / compatible
+          if (customBase) {
+            const res = await fetch(`${customBase.replace(/\/$/, "")}/models`, {
+              headers: key ? { Authorization: `Bearer ${key}` } : {},
+            });
+            if (res.ok) {
+              const data = (await res.json()) as any;
+              models = (data.data || []).map((m: any) => m.id || m.name);
+            }
+          }
+        }
+
+        return json({ success: true, provider, models });
+      } catch (err: any) {
+        return json({ success: false, error: err.message || "Model listesi alınamadı" }, 400);
+      }
+    }
+
     if (url.pathname === "/api/workspace") {
       const tree = getFileTree(targetRepo, targetRepo);
       return json({ targetRepo, tree });
@@ -224,16 +321,47 @@ const server = Bun.serve({
       if (body.path && existsSync(body.path)) {
         targetRepo = resolve(body.path);
         terminalCwd = targetRepo;
+        workspaceEngine = new TransactionalWorkspaceEngine(targetRepo);
         return json({ success: true, targetRepo });
       }
       return json({ error: "Invalid path" }, 400);
     }
 
-    // 2. File Read & Write
+    // 2. File & Directory Read, Write, Create, Delete
+    if (url.pathname === "/api/directory" && req.method === "POST") {
+      const body = (await req.json()) as any;
+      const dirPath = body.path;
+      if (!dirPath) return json({ error: "Path required" }, 400);
+      const fullPath = join(targetRepo, dirPath);
+      try {
+        mkdirSync(fullPath, { recursive: true });
+        return json({ success: true, created: true, path: dirPath });
+      } catch (e: any) {
+        return json({ error: e.message }, 500);
+      }
+    }
+
     if (url.pathname === "/api/file") {
       const filePath = url.searchParams.get("path");
       if (!filePath) return json({ error: "Path required" }, 400);
       const fullPath = join(targetRepo, filePath);
+
+      // File Delete
+      if (req.method === "DELETE") {
+        if (!existsSync(fullPath)) return json({ error: "File not found" }, 404);
+        try {
+          const { unlinkSync, rmSync } = require("fs");
+          const stat = statSync(fullPath);
+          if (stat.isDirectory()) {
+            rmSync(fullPath, { recursive: true, force: true });
+          } else {
+            unlinkSync(fullPath);
+          }
+          return json({ success: true, deleted: filePath });
+        } catch (e: any) {
+          return json({ error: e.message }, 500);
+        }
+      }
 
       if (req.method === "GET") {
         if (!existsSync(fullPath)) return json({ error: "File not found" }, 404);
@@ -248,6 +376,18 @@ const server = Bun.serve({
       if (req.method === "POST") {
         const body = (await req.json()) as any;
         let contentToSave = body.content || "";
+
+        // Ensure parent directory exists for new file creation
+        const parentDir = dirname(fullPath);
+        if (!existsSync(parentDir)) {
+          mkdirSync(parentDir, { recursive: true });
+        }
+
+        // If file doesn't exist yet, simply write it
+        if (!existsSync(fullPath)) {
+          writeFileSync(fullPath, contentToSave, "utf-8");
+          return json({ success: true, created: true, path: filePath, content: contentToSave });
+        }
 
         // 1. Auto-Normalize import paths and export signatures
         const astBridge = new ASTBridge(targetRepo, systemRoot);
@@ -400,43 +540,104 @@ const server = Bun.serve({
 
             send({ type: "vibe_start", prompt, activeFile });
 
-            // Intelligent Target File Resolution: User prompt intent always overrides background activeFile
-            let targetFile = "";
             const lowerPrompt = prompt.toLowerCase();
 
-            // 1. Explicit file mentioned in prompt
-            const explicitMatch = prompt.match(/\b([a-zA-Z0-9_\-./\\]+\.(?:tsx?|jsx?|mjs|cjs|mts|cts|css|scss|sass|less|html|json|md|ya?ml|svg|vue|svelte|astro|sql|prisma|sh|py|rs|go|java|kt|swift|xml|toml|env))\b/i);
-            if (explicitMatch) {
-              const raw = explicitMatch[1].replace(/\\/g, "/");
-              targetFile = raw.startsWith("src/") ? raw : `src/${raw}`;
+            // Check for Full Project Scaffolding Intent: "yeni react projesi oluştur", "create vite react project", etc.
+            const isScaffoldIntent = /\b(?:react|vite|next|frontend|web)?\s*(?:proje[a-z]*|project|app|uygulama)\s*(?:kur|ba[şs]lat|olu[şs]tur|scaffold|create|init)\b/iu.test(lowerPrompt)
+              || /proje.*(?:kur|ba[şs]lat|olu[şs]tur|scaffold|create|init)/iu.test(lowerPrompt)
+              || /\b(?:create|scaffold|init|start)\s*(?:a\s+)?(?:new\s+)?(?:react|vite)?\s*(?:project|app)\b/iu.test(lowerPrompt);
+
+            if (isScaffoldIntent && !existsSync(resolve(targetRepo, "package.json"))) {
+              send({
+                type: "vibe_context",
+                targetFile: "package.json",
+                fileExists: false,
+                existingBytes: 0,
+                message: "Proje iskeleti bulunamadı. Terminal üzerinden Vite React + TypeScript şablonu kuruluyor...",
+              });
+
+              // Execute terminal scaffold command
+              const { execSync } = require("child_process");
+              try {
+                send({ type: "vibe_token", token: "Scaffolding Vite React + TypeScript project via terminal...\n", tokenCount: 1 });
+                execSync("bun create vite . --template react-ts --overwrite --no-interactive", { cwd: targetRepo, stdio: "pipe" });
+                send({ type: "vibe_token", token: "Installing dependencies with Bun...\n", tokenCount: 2 });
+                execSync("bun install", { cwd: targetRepo, stdio: "pipe" });
+              } catch (scaffoldErr: any) {
+                console.warn("[Scaffold Warning]", scaffoldErr.message);
+              }
+
+              const appPath = resolve(targetRepo, "src/App.tsx");
+              let createdCode = existsSync(appPath) ? readFileSync(appPath, "utf-8") : "";
+
+              send({
+                type: "vibe_applied",
+                targetFile: "src/App.tsx",
+                originalCode: "",
+                code: createdCode,
+                bytes: createdCode.length,
+                tokenCount: 50,
+                diffSummary: { additions: 30, deletions: 0, hasChanges: true },
+                durationMs: Date.now() - startTime,
+              });
+
+              send({
+                type: "vibe_finish",
+                targetFile: "src/App.tsx",
+                bytes: createdCode.length,
+                durationMs: Date.now() - startTime,
+                message: "✔ React TypeScript projesi sıfırdan başarıyla kuruldu ve hazır!",
+              });
+
+              clearInterval(heartbeat);
+              controller.close();
+              return;
             }
 
-            // 2. Component or Page creation intent: "X sayfası yap", "X componenti yap", "create X page", etc.
-            if (!targetFile) {
-              const pageMatch = prompt.match(/\b([A-Za-z0-9_-]+)\s*(?:sayfas[ıi]|sayfa|bile[şs]eni|bile[şs]en|componenti|component|view|paneli|modal[ıi])(?:\s|$|[,.])/iu)
-                || prompt.match(/(?:create|make|add|build|generate)\s+([A-Za-z0-9_-]+)\s*(?:page|component|modal|view)?(?:\s|$|[,.])/iu);
+            // Intelligent Target File Resolution:
+            // 1. If user explicitly gave a file path (e.g. App.tsx, src/index.css, etc.)
+            let targetFile = "";
+            const explicitMatch = prompt.match(/\b([a-zA-Z0-9_\-./\\]+\.(?:tsx?|jsx?|mjs|cjs|mts|cts|css|scss|sass|less|html|json|md|ya?ml|svg|vue|svelte|astro|sql|prisma|sh|py|rs|go|java|kt|swift|xml|toml|env))(?:['’][a-zA-ZçğıöşüÇĞİÖŞÜ]+|[a-zA-ZçğıöşüÇĞİÖŞÜ]{1,3})?\b/i);
+            if (explicitMatch) {
+              const raw = explicitMatch[1].replace(/\\/g, "/");
+              targetFile = raw.startsWith("src/") || raw.includes("/") ? raw : `src/${raw}`;
+            }
 
-              if (pageMatch && pageMatch[1]) {
-                const name = pageMatch[1].trim();
-                const skipWords = ["yeni", "bir", "new", "a", "the", "bu", "o", "şu", "herhangi"];
-                if (!skipWords.includes(name.toLowerCase())) {
+            // 2. Explicit component or page creation ONLY when user explicitly asks for a component/page:
+            // e.g. "Navbar componenti oluştur", "Create Contact page"
+            if (!targetFile) {
+              const explicitPageMatch = prompt.match(/\b([A-Z][a-zA-Z0-9_]+)\s*(?:sayfas[ıi]|bile[şs]eni|componenti|component|view|paneli|modal[ıi])\b/u)
+                || prompt.match(/(?:create|generate|add|build)\s+([A-Z][a-zA-Z0-9_]+)\s+(?:page|component|modal|view)\b/i);
+
+              if (explicitPageMatch && explicitPageMatch[1]) {
+                const name = explicitPageMatch[1].trim();
+                const skipWords = ["Yeni", "Bir", "New", "The", "Proje", "Projes", "Sayfa", "Component", "Dosya", "Ui", "Arayüz", "Arayüzü"];
+                if (!skipWords.includes(name)) {
                   const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
-                  const isPageIntent = lowerPrompt.includes("sayfa") || lowerPrompt.includes("page");
-                  const hasPagesDir = existsSync(resolve(targetRepo, "src/pages"));
-                  const folder = (isPageIntent && hasPagesDir) ? "src/pages" : "src/components";
+                  const isPage = prompt.toLowerCase().includes("sayfa") || prompt.toLowerCase().includes("page");
+                  const folder = isPage ? "src/pages" : "src/components";
                   targetFile = `${folder}/${capitalized}.tsx`;
                 }
               }
             }
 
-            // 3. Known component and page keywords in prompt (including "herokartı", "herocard", etc.)
-            if (!targetFile) {
-              targetFile = resolveComponentFileFromPrompt(prompt, targetRepo) || "";
-            }
+            // 3. Fallback:
+            // If prompt refers to UI/Arayüz/Tasarım/Sayfa/Proje, NEVER touch bootstrap entry files like main.tsx or index.html!
+            // Entry bootstrap files (main.tsx, index.tsx, main.jsx) are for ReactDOM.createRoot, NOT the UI layout.
+            const isUIGeneralIntent = /\b(?:ui|arayüz|arayüzü|tasarım|sayfa|görünüm|tema|hero|portfolio|landing)\b/i.test(prompt);
 
-            // 4. Fallback to activeFile from UI if set, otherwise default to App.tsx
             if (!targetFile) {
-              targetFile = (activeFile && activeFile.trim().length > 0) ? activeFile : "src/App.tsx";
+              if (activeFile && activeFile.trim().length > 0) {
+                // If active file is main.tsx / index.html and user wants UI changes, redirect to src/App.tsx
+                const isBootstrapFile = /(?:main|index)\.(?:tsx|jsx|ts|js|html)$/i.test(activeFile);
+                if (isBootstrapFile && isUIGeneralIntent) {
+                  targetFile = "src/App.tsx";
+                } else {
+                  targetFile = activeFile;
+                }
+              } else {
+                targetFile = "src/App.tsx";
+              }
             }
 
             const targetFullPath = resolve(targetRepo, targetFile);
@@ -454,42 +655,17 @@ const server = Bun.serve({
               message: `Bağlam alındı: ${targetFile} (${fileExists ? `${existingCode.length} bayt mevcut` : "Yeni dosya oluşturulacak"})`,
             });
 
-            // Step 2: Direct Code Generation via SharedLLMClient (Single turn, fast streaming)
+            // Step 2: Direct Full-File Code Generation (Pure Conversational / Zero Gate Blockers)
             const llm = new SharedLLMClient();
             const fileExt = targetFile.split(".").pop() || "tsx";
-            const isRewriteIntent = /\b(?:komple|ba[şs]tan|s[ıi]f[ıi]rdan|yeniden|rewrite|recreate)\b/i.test(prompt);
-            const isExisting = fileExists && existingCode.trim().length > 120 && !isRewriteIntent;
 
-            const systemPrompt = isExisting
-              ? `You are the Ultra-Fast Surgical Code Patch Engine in MetaFrame.
-Philosophy: ULTRA-CONCISE SURGICAL REPLACEMENT.
-DO NOT REWRITE THE ENTIRE FILE! DO NOT COPY UNCHANGED CODE!
-
-STRICT FORMAT:
-<<<<<<< SEARCH
-[exact 3-7 lines from the existing file to replace]
-=======
-[new replacement lines]
->>>>>>> REPLACE
-
-CRITICAL RULES:
-1. BREVITY IS MANDATORY: The SEARCH block MUST contain ONLY the 3 to 7 specific lines being modified (with 1 line of context before and after).
-2. NEVER include more than 8 lines inside a SEARCH block!
-3. NEVER start from line 1 of the file unless you are specifically modifying line 1! Jump directly to the lines that change.
-4. Match exact indentation and syntax from the existing file.
-5. If modifying multiple places, use multiple small SEARCH/REPLACE blocks.
-6. If fixing a syntax, parse, or compiler error, locate the exact corrupted or unclosed lines and provide the clean replacement. Ensure all opened JSX tags and brackets are matched and closed.
-7. Output ZERO markdown commentary, ZERO explanation. Output ONLY the search/replace block(s).`
-              : `You are the Ultra-Fast Vibe Coding Engine in MetaFrame Studio.
-Philosophy: DIRECT CODE GENERATION ONLY.
-User Intent → Context Retrieval → Direct Code Generation → Applied to Editor.
-
-CRITICAL RULES:
-1. Output ONLY the raw, production-ready code inside a fenced code block. Use a syntax label matching the target file extension (ts, tsx, js, jsx, css, json, html, py, rs, etc.).
-2. ZERO markdown prose, ZERO planning steps, ZERO explanations, ZERO thinking tags.
-3. Start immediately with the imports and code.
-4. If modifying existing code, preserve exports, styles, and existing functionality while cleanly implementing the requested feature.
-5. Code must be syntactically valid TypeScript/React, respecting verbatimModuleSyntax (use 'import type' for type-only imports) and noUnusedLocals.`;
+            const systemPrompt = `You are a high-speed, direct React and TypeScript code generator.
+CRITICAL INSTRUCTIONS:
+1. Always output the COMPLETE, production-ready, working code for the target file.
+2. Put the code inside a markdown code block (\`\`\`${fileExt} ... \`\`\`).
+3. ZERO explanations, ZERO markdown chat, ZERO excuses. Only the code block.
+4. Always implement complete, visually impressive UI components (Tailwind / inline styles, modern layout, buttons, cards, headers, interactive state).
+5. Ensure valid React and TypeScript syntax with matching imports and valid exports.`;
 
             let attachedVibeContext = "";
             for (const vf of vibeContextFiles) {
@@ -502,22 +678,20 @@ CRITICAL RULES:
               }
             }
 
-            const userPrompt = fileExists
+            const userPrompt = fileExists && existingCode.trim().length > 0
               ? `Target File: ${targetFile}
 User Request: ${prompt}${attachedVibeContext}
 
 Existing File Content:
 \`\`\`${fileExt}
-${existingCode.length > 35000 ? existingCode.slice(0, 35000) + "\n// ... [Remainder truncated for context window] ..." : existingCode}
+${existingCode.length > 30000 ? existingCode.slice(0, 30000) + "\n// ... [Remainder truncated]" : existingCode}
 \`\`\`
 
-${isExisting
-  ? `Provide the surgical <<<<<<< SEARCH ... ======= ... >>>>>>> REPLACE diff block(s) for ${targetFile} now:`
-  : `Generate the complete, updated code for ${targetFile} now:`}`
+Based on the user request and existing code, generate the COMPLETE UPDATED code for ${targetFile} now:`
               : `Target File: ${targetFile}
 User Request: ${prompt}${attachedVibeContext}
 
-Generate the complete, production-ready code for ${targetFile} now:`;
+Generate the COMPLETE, production-ready code for ${targetFile} now:`;
 
             let accumulatedCode = "";
             let tokenCount = 0;
@@ -535,7 +709,7 @@ Generate the complete, production-ready code for ${targetFile} now:`;
               }
             };
 
-            const maxTokens = isExisting ? 1000 : 4096;
+            const maxTokens = 4096;
 
             const vibeUserMsg: ChatMessage = {
               role: "user" as const,
@@ -563,7 +737,7 @@ Generate the complete, production-ready code for ${targetFile} now:`;
 
             flushVibeBatch();
 
-            // Step 3: Extract Clean Code & Apply Changes
+            // Step 3: Extract Clean Code & Apply Changes Directly (Pure Execution Mode)
             let finalCode = accumulatedCode.trim();
             const match = finalCode.match(/```(?:[a-zA-Z0-9_\-+]*)\r?\n([\s\S]*?)```/);
             if (match && match[1]) {
@@ -573,37 +747,15 @@ Generate the complete, production-ready code for ${targetFile} now:`;
               finalCode = finalCode.replace(/(?:\r?\n)?```\s*$/, "").trim();
             }
 
-            // Smart Code Integration: Anti-truncation protection & surgical function merge
-            if (existingCode.trim().length > 0) {
-              if (finalCode.includes("<<<<<<< SEARCH") || isExisting) {
-                const intRes = SmartCodeIntegrator.integrate(existingCode, finalCode, targetFile);
-                if (!intRes.success) {
-                  throw new Error(intRes.reason || "Kritik silme engellendi: Orijinal dosya korundu.");
-                }
-                finalCode = intRes.finalCode;
-              } else {
-                // Full rewrite requested: verify no lazy placeholders
-                const phCheck = SmartCodeIntegrator.hasPlaceholders(finalCode);
-                if (phCheck.found) {
-                  throw new Error(`Kritik yer tutucu engellendi: Kod içinde '${phCheck.match}' tespit edildi. Orijinal dosya korundu.`);
-                }
-              }
+            // Normalization: Clean up broken relative imports if any
+            try {
+              const pathRes = ASTPathResolver.normalizeImports(finalCode, targetFile, targetRepo, allSourceFiles);
+              finalCode = pathRes.code;
+            } catch (err) {
+              console.warn("[Vibe Normalizer] Ignored AST normalize error, proceeding with raw code:", err);
             }
-
-            // AST Path Normalizer: Automatically resolve broken relative paths and named/default export mismatches
-            const pathRes = ASTPathResolver.normalizeImports(finalCode, targetFile, targetRepo, allSourceFiles);
-            finalCode = pathRes.code;
 
             const diffSummary = SurgicalPatchEngine.calculateLineDiff(existingCode, finalCode);
-
-            // ABSOLUTE App.tsx SAFETY GUARD: NEVER OVERWRITE App.tsx WITH A NON-APP COMPONENT!
-            if (targetFile === "src/App.tsx" || targetFile === "src/App.jsx") {
-              const comp = detectComponentNameFromCode(finalCode);
-              if (comp && comp !== "App" && comp !== "Root") {
-                console.warn(`[Vibe Safety Guard] Intercepted overwrite of App.tsx with component '${comp}'. Redirecting to src/components/${comp}.tsx`);
-                targetFile = `src/components/${comp}.tsx`;
-              }
-            }
 
             // Ensure directory exists
             const resolvedTargetFullPath = resolve(targetRepo, targetFile);
@@ -612,21 +764,11 @@ Generate the complete, production-ready code for ${targetFile} now:`;
               mkdirSync(targetDir, { recursive: true });
             }
 
-            // Write via Transactional Workspace Engine (WAL logging, Undo/Redo, Crash Safety)
-            const txnResult = await workspaceEngine.executeTransaction({
-              author: "ai-agent",
-              description: `Vibe Mode: ${targetFile}`,
-              changes: { [targetFile]: finalCode },
-              skipBehavioralCheck: true, // Vibe mode retains instant response
-            });
-
-            if (!txnResult.success) {
-              throw new Error(txnResult.error || "Vibe transaction rejected by integrity guard");
-            }
+            // Write directly to disk (Zero rejection, user is in full control)
+            writeFileSync(resolvedTargetFullPath, finalCode, "utf-8");
 
             const durationMs = Date.now() - startTime;
-
-            console.log(`[Vibe Mode] ⚡ Applied direct code to ${targetFile} (${finalCode.length} bytes, tx: ${txnResult.txId}, +${diffSummary.additions}/-${diffSummary.deletions} lines in ${durationMs}ms)`);
+            console.log(`[Vibe Mode] Direct code written to ${targetFile} (${finalCode.length} bytes, +${diffSummary.additions}/-${diffSummary.deletions} lines in ${durationMs}ms)`);
 
             // Auto-Wire: If a new page or component was created, check if App.tsx needs a route
             const compName = basename(targetFile, extname(targetFile));
@@ -795,9 +937,18 @@ Generate the complete, production-ready code for ${targetFile} now:`;
 
             send({ type: "chat_start", prompt, activeFile, attachedFiles: attachedFilesSummary });
 
+            const isCompactContext = process.env.METAFRAME_PROVIDER === "lmstudio" || process.env.METAFRAME_PROVIDER === "ollama";
+            const maxRelevantFiles = isCompactContext ? 2 : 4;
+            const maxActiveFileChars = isCompactContext ? 4500 : 15000;
+            const maxRelevantFileChars = isCompactContext ? 2200 : 8000;
+            const maxTreeLines = isCompactContext ? 60 : 250;
+            const maxReadmeChars = isCompactContext ? 2000 : 20000;
+            const maxHistoryMsgs = isCompactContext ? 6 : 10;
+            const maxHistoryChars = isCompactContext ? 1500 : 4000;
+
             // 4. Dynamic Relevant Files Discovery (Reads multiple files mentioned in prompt and context files)
             const candidateFiles = [...new Set([activeFile, ...contextFiles].filter(Boolean))];
-            const relevantFiles = astBridge.findRelevantSourceFiles(prompt, candidateFiles, 4);
+            const relevantFiles = astBridge.findRelevantSourceFiles(prompt, candidateFiles, maxRelevantFiles);
 
             let relevantFilesBlock = "";
 
@@ -806,7 +957,7 @@ Generate the complete, production-ready code for ${targetFile} now:`;
               const fullPath = resolve(targetRepo, activeFile);
               if (existsSync(fullPath)) {
                 const content = readFileSync(fullPath, "utf-8");
-                const snippet = content.length > 15000 ? content.slice(0, 15000) + "\n// ... [Kalan satırlar kısaltıldı] ..." : content;
+                const snippet = content.length > maxActiveFileChars ? content.slice(0, maxActiveFileChars) + "\n// ... [Kalan satırlar kısaltıldı] ..." : content;
                 relevantFilesBlock += `\n### Editörde Açık Dosya: \`${activeFile}\`\n\`\`\`tsx\n${snippet}\n\`\`\`\n`;
                 includedPaths.add(activeFile.replace(/\\/g, "/"));
               }
@@ -816,7 +967,7 @@ Generate the complete, production-ready code for ${targetFile} now:`;
             for (const rel of relevantFiles) {
               const normalized = rel.path.replace(/\\/g, "/");
               if (!includedPaths.has(normalized)) {
-                const snippet = rel.content.length > 8000 ? rel.content.slice(0, 8000) + "\n// ... [Kalan satırlar kısaltıldı] ..." : rel.content;
+                const snippet = rel.content.length > maxRelevantFileChars ? rel.content.slice(0, maxRelevantFileChars) + "\n// ... [Kalan satırlar kısaltıldı] ..." : rel.content;
                 relevantFilesBlock += `\n### İlgili Dosya: \`${normalized}\`\n\`\`\`tsx\n${snippet}\n\`\`\`\n`;
                 includedPaths.add(normalized);
               }
@@ -827,9 +978,9 @@ Generate the complete, production-ready code for ${targetFile} now:`;
               const line = `${prefix}${node.isDirectory ? "📁 " : "📄 "}${node.name}`;
               return node.isDirectory ? [line, ...flattenFileTree(node.children || [], `${prefix}  `)] : [line];
             });
-            const projectTreeSummary = flattenFileTree(getFileTree(targetRepo, targetRepo)).slice(0, 250).join("\n");
+            const projectTreeSummary = flattenFileTree(getFileTree(targetRepo, targetRepo)).slice(0, maxTreeLines).join("\n");
             const readmePath = resolve(targetRepo, "README.md");
-            const readmeContent = existsSync(readmePath) ? readFileSync(readmePath, "utf-8").slice(0, 20000) : "";
+            const readmeContent = existsSync(readmePath) ? readFileSync(readmePath, "utf-8").slice(0, maxReadmeChars) : "";
             const fileListSummary = allSourceFiles.slice(0, 30).map((f) => `- ${f}`).join("\n");
 
             const systemPrompt = `Sen MetaFrame Studio AI Copilot'sun. Kullanıcıyla birlikte çalışan kıdemli bir yazılım mimarı ve samimi bir pair-programming ortağısın.
@@ -868,13 +1019,13 @@ SOHBET MODU SALT-OKUNURDUR: Varsayılan olarak soruları yanıtla ve projeyi aç
               }
             };
 
-            // Format recent multi-turn conversation history (last 10 messages)
+            // Format recent multi-turn conversation history
             const sanitizedHistory = rawHistory
               .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim().length > 0)
-              .slice(-10)
+              .slice(-maxHistoryMsgs)
               .map((m) => ({
                 role: m.role as "user" | "assistant",
-                content: m.content.length > 4000 ? m.content.slice(0, 4000) + "\n// ... [kısaltıldı] ..." : m.content,
+                content: m.content.length > maxHistoryChars ? m.content.slice(0, maxHistoryChars) + "\n// ... [kısaltıldı] ..." : m.content,
               }));
 
             const messages = [

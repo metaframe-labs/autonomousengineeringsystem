@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+﻿import React, { useState, useEffect, useRef, useMemo } from "react";
 import Editor, { DiffEditor } from "@monaco-editor/react";
 import { marked } from "marked";
 import hljs from "highlight.js";
@@ -46,22 +46,22 @@ renderer.code = function ({ text, lang }: { text: string; lang?: string }) {
 
   const applyBtnHtml = hasPlaceholders
     ? `<button class="code-block-apply placeholder-warning" data-code="${encodeURIComponent(text)}" data-file="${detectedFile}" data-has-placeholders="true" title="Bu kod bloğunda yer tutucu yorumlar var (// ...). Doğrudan uygulanırsa dosyadaki diğer kodları siler!">
-        ⚠️ Yer Tutucu Var (Eksik Kod)
+        [UYARI] Yer Tutucu Var (Eksik Kod)
       </button>`
     : `<button class="code-block-apply" data-code="${encodeURIComponent(text)}" data-file="${detectedFile}" title="Bu kodu aktif editöre ve dosyaya uygula">
-        ⚡ Editöre Uygula
+        Editöre Uygula
       </button>`;
 
   return `<div class="code-block-wrapper" data-file="${detectedFile}">
   <div class="code-block-header">
     <div class="code-block-header-left">
       <span class="code-block-lang">${validLang || "code"}</span>
-      ${detectedFile ? `<span class="code-block-file">📁 ${detectedFile}</span>` : ""}
+      ${detectedFile ? `<span class="code-block-file">FILE: ${detectedFile}</span>` : ""}
     </div>
     <div class="code-block-actions">
       ${applyBtnHtml}
       <button class="code-block-copy" data-code="${encodeURIComponent(text)}" title="Kodu kopyala">
-        📋 Kopyala
+        Kopyala
       </button>
     </div>
   </div>
@@ -99,7 +99,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, onApplyCod
         const code = decodeURIComponent(raw);
         navigator.clipboard.writeText(code);
         const originalText = copyBtn.innerText;
-        copyBtn.innerText = "✓ Kopyalandı!";
+        copyBtn.innerText = "Kopyalandı!";
         setTimeout(() => {
           copyBtn.innerText = originalText;
         }, 2000);
@@ -112,7 +112,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, onApplyCod
     if (applyBtn) {
       if (applyBtn.getAttribute("data-has-placeholders") === "true") {
         alert(
-          "⚠️ Tehlike Engellendi: Bu kod bloğu '// ... (önceki kodlar)' veya '{/* ... */}' gibi yer tutucu yorumlar içeriyor!\n\n" +
+          "[TEHLİKE ENGELLENDİ] Bu kod bloğu '// ... (önceki kodlar)' veya '{/* ... */}' gibi yer tutucu yorumlar içeriyor!\n\n" +
           "Bu kodu doğrudan editöre uygulamak, dosyadaki diğer tüm çalışan kodların (state, buton, menü) silinmesine yol açar.\n\n" +
           "Lütfen sohbetten şunu isteyin:\n'Kodu hiçbir yer tutucu olmadan, tüm dosyayı baştan sona eksiksiz olarak tekrar yaz.'"
         );
@@ -123,20 +123,20 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, onApplyCod
       if (rawCode && onApplyCode) {
         const code = decodeURIComponent(rawCode);
         applyBtn.disabled = true;
-        applyBtn.innerText = "⏳ Uygulanıyor...";
+        applyBtn.innerText = "Uygulanıyor...";
         try {
           await onApplyCode(code, fileAttr);
-          applyBtn.innerText = "✔ Uygulandı!";
+          applyBtn.innerText = "Uygulandı!";
           applyBtn.classList.add("applied");
           setTimeout(() => {
-            applyBtn.innerText = "⚡ Editöre Uygula";
+            applyBtn.innerText = "Editöre Uygula";
             applyBtn.disabled = false;
             applyBtn.classList.remove("applied");
           }, 3000);
         } catch {
-          applyBtn.innerText = "✖ Hata!";
+          applyBtn.innerText = "Hata!";
           setTimeout(() => {
-            applyBtn.innerText = "⚡ Editöre Uygula";
+            applyBtn.innerText = "Editöre Uygula";
             applyBtn.disabled = false;
           }, 2000);
         }
@@ -179,14 +179,12 @@ import {
   Maximize2,
   Minimize2,
   CornerDownLeft,
-  Headphones,
-  Compass,
-  Bot,
-  Bug,
   Paperclip,
   Plus,
   Search,
   Image as ImageIcon,
+  FilePlus,
+  FolderPlus,
 } from "lucide-react";
 import "./App.css";
 
@@ -275,7 +273,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "chat",
     name: "Sohbet",
     tagline: "Proje hakkında konuş, sorular sor, mimari tartış veya kod analizi iste.",
-    badge: "CHAT 💬",
+    badge: "CHAT",
     color: "#10b981",
     glow: "rgba(16, 185, 129, 0.22)",
     suggestions: [
@@ -289,7 +287,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "vibe",
     name: "Vibe Coding",
     tagline: "Direct Code Generation: Kullanıcı ister, sistem yazar. PRD/ADR yok, anında kod.",
-    badge: "DIRECT CODE ⚡",
+    badge: "DIRECT CODE",
     color: "#ec4899",
     glow: "rgba(236, 72, 153, 0.22)",
     suggestions: [
@@ -303,7 +301,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "engineering",
     name: "Engineering",
     tagline: "Katı derleyici disiplini, tam 6-Gate kalite zinciri ve tip güvenliği.",
-    badge: "STRICT 🛡️",
+    badge: "STRICT",
     color: "#8b5cf6",
     glow: "rgba(139, 92, 246, 0.22)",
     suggestions: [
@@ -317,7 +315,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "mimar",
     name: "Mimar Modu",
     tagline: "PRD -> ADR -> AST Topological Blueprint & Sistem Tasarımı.",
-    badge: "ARCHITECT 🏛️",
+    badge: "ARCHITECT",
     color: "#f59e0b",
     glow: "rgba(245, 158, 11, 0.22)",
     suggestions: [
@@ -331,7 +329,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "autonomous",
     name: "Autonomous Modu",
     tagline: "Lead Orchestrator (Orion -> Daedalus -> Vulcan) & Healer Self-Correction.",
-    badge: "AUTONOMOUS 🤖",
+    badge: "AUTONOMOUS",
     color: "#06b6d4",
     glow: "rgba(6, 182, 212, 0.22)",
     suggestions: [
@@ -345,7 +343,7 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
     id: "debugger",
     name: "Debugger",
     tagline: "Derin AST sorguları, hata izleme, transitive blast-radius ve PowerShell konsolu.",
-    badge: "DEBUG 🐞",
+    badge: "DEBUG",
     color: "#ef4444",
     glow: "rgba(239, 68, 68, 0.22)",
     suggestions: [
@@ -358,42 +356,8 @@ const STUDIO_MODES: Record<StudioMode, ModeConfig> = {
 };
 
 export function App() {
-  const [studioMode, setStudioMode] = useState<StudioMode>(() => {
-    try {
-      const saved = localStorage.getItem("metaframe_studio_mode") as StudioMode;
-      if (saved && STUDIO_MODES[saved]) return saved;
-    } catch {}
-    return "engineering";
-  });
-
+  const [studioMode] = useState<StudioMode>("chat");
   const [autoCodeWrite, setAutoCodeWrite] = useState(true);
-
-  const handleSelectMode = (mode: StudioMode) => {
-    setStudioMode(mode);
-    try {
-      localStorage.setItem("metaframe_studio_mode", mode);
-    } catch {}
-
-    if (mode === "debugger") {
-      setIsTerminalOpen(true);
-      setTerminalHistory((prev) => [
-        ...prev,
-        {
-          id: Math.random().toString(36).substring(7),
-          command: "# DEBUGGER MODU AKTİF (PowerShell & AST Diagnostic Engine)",
-          stdout: "Terminal ve AST çağrı zinciri devrede.\n'dir', 'git status', 'bun test' komutlarını çalıştırabilir veya sorgu yapabilirsiniz.\n",
-          stderr: "",
-          exitCode: 0,
-          time: new Date().toLocaleTimeString(),
-          cwd: terminalCwd || targetRepo,
-        },
-      ]);
-    } else if (mode === "vibe") {
-      setAutoCodeWrite(true);
-    } else if (mode === "mimar") {
-      setAutoCodeWrite(false);
-    }
-  };
 
   const [targetRepo, setTargetRepo] = useState("");
   const [fileTree, setFileTree] = useState<FileNode[]>([]);
@@ -699,6 +663,27 @@ export function App() {
   const [contextSearchQuery, setContextSearchQuery] = useState("");
   const [atMentionQuery, setAtMentionQuery] = useState<string | null>(null);
 
+  // BYOK Multi-Provider State
+  const [showAiSettingsModal, setShowAiSettingsModal] = useState(false);
+  const [aiProvider, setAiProvider] = useState<string>("gemini");
+  const [aiModel, setAiModel] = useState<string>("gemini-2.5-flash");
+  const [aiApiKey, setAiApiKey] = useState<string>("");
+  const [aiBaseUrl, setAiBaseUrl] = useState<string>("");
+  const [liveModels, setLiveModels] = useState<string[]>([]);
+  const [isFetchingModels, setIsFetchingModels] = useState(false);
+  const [aiSaveMsg, setAiSaveMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("http://localhost:5180/api/ai/config")
+      .then((res) => res.json())
+      .then((data: any) => {
+        if (data.provider) setAiProvider(data.provider);
+        if (data.model) setAiModel(data.model);
+        if (data.baseUrl) setAiBaseUrl(data.baseUrl);
+      })
+      .catch(() => {});
+  }, []);
+
   // User Attached Images (Vision)
   const [attachedImages, setAttachedImages] = useState<string[]>([]);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -905,7 +890,7 @@ export function App() {
               {
                 time: new Date().toTimeString().slice(0, 8),
                 agent: "System",
-                text: "⏹ İşlem kullanıcı tarafından durduruldu.",
+                text: "[DURDURULDU] İşlem kullanıcı tarafından durduruldu.",
               },
             ],
           }
@@ -1186,7 +1171,7 @@ export function App() {
                 {
                   time: now,
                   agent: "System",
-                  text: `✔ Değişiklik onaylandı ve diske kaydedildi: ${targetFile} (+${additions}/-${deletions} satır)`,
+                  text: `[ONAYLANDI] Değişiklik onaylandı ve diske kaydedildi: ${targetFile} (+${additions}/-${deletions} satır)`,
                 },
               ],
             }
@@ -1219,7 +1204,7 @@ export function App() {
               {
                 time: now,
                 agent: "System",
-                text: `✖ Öneri kullanıcı tarafından reddedildi: ${targetFile} (orijinal kod korundu)`,
+                text: `[REDDEDİLDİ] Öneri kullanıcı tarafından reddedildi: ${targetFile} (orijinal kod korundu)`,
               },
             ],
           }
@@ -1349,12 +1334,12 @@ export function App() {
     const p = prompt.trim().toLowerCase();
     if (/^(?:chat|sohbet|soru)\s*:/i.test(p)) return true;
     const conversationalStarts = [
-      "merhaba", "selam", "günaydın", "iyi günler", "hey", "nasılsın", "ne haber", "naber",
+      "merhaba", "selam", "günaydın", "iyi günler", "hey", "hi", "hello", "nasılsın", "ne haber", "naber",
       "nasıl", "neden", "açıkla", "kim", "ne zaman", "anlat", "fikrin ne", "önerir misin",
       "hangisi daha iyi", "ne düşünüyorsun", "farkı ne", "yardım et", "bana bilgi ver",
       "what is", "how do", "why does", "explain", "who", "tell me"
     ];
-    if (conversationalStarts.some((phrase) => p.startsWith(phrase))) return true;
+    if (conversationalStarts.some((phrase) => p === phrase || p.startsWith(phrase + " ") || p.startsWith(phrase + ",") || p.startsWith(phrase + "!"))) return true;
     if (/^readme.*\s+(?:özetle|anlat|açıkla|incele|analiz et)/i.test(p)) return true;
     if (/^(?:bana\s+)?(?:bu\s+)?(?:projeyi|kodu|dosyayı|mimar[iı]yi)\s+(?:özetle|anlat|açıkla|incele|analiz et)/i.test(p)) return true;
     const explicitCodeAction = /\b(?:yap|ekle|düzelt|oluştur|yaz|değiştir|güncelle|sil|uygula|build|add|fix|create|update|change)\b/i.test(p);
@@ -1476,7 +1461,7 @@ export function App() {
               setIsWorking(false);
               setChatMessages((prev) => [
                 ...prev,
-                { role: "assistant", content: `❌ Sohbet Hatası: ${data.message}` },
+                { role: "assistant", content: `[HATA] Sohbet Hatası: ${data.message}` },
               ]);
               setChatStreamingText("");
             }
@@ -1496,7 +1481,7 @@ export function App() {
       setIsWorking(false);
       setChatMessages((prev) => [
         ...prev,
-        { role: "assistant", content: `❌ Sohbet Hatası: ${err.message}` },
+        { role: "assistant", content: `[HATA] Sohbet Hatası: ${err.message}` },
       ]);
       setChatStreamingText("");
     }
@@ -1514,7 +1499,7 @@ export function App() {
       logs: [
         {
           time: new Date().toTimeString().slice(0, 8),
-          text: `⚡ Vibe Mode: Doğrudan kod sentezi başlatıldı ("${userPrompt}")`,
+          text: `[VIBE] Vibe Mode: Doğrudan kod sentezi başlatıldı ("${userPrompt}")`,
         },
       ],
     });
@@ -1569,7 +1554,7 @@ export function App() {
                       ...prev.logs,
                       {
                         time: now,
-                        text: `✔ Doğrudan diske ve editöre uygulandı (${bytes} bayt, ${Math.round(durationMs / 1000)}s)`,
+                        text: `[UYGULANDI] Doğrudan diske ve editöre uygulandı (${bytes} bayt, ${Math.round(durationMs / 1000)}s)`,
                       },
                     ],
                   }
@@ -1600,7 +1585,7 @@ export function App() {
               ...prev,
               {
                 role: "assistant",
-                content: `⚡ **Vibe Coding Applied!**\n\n\`${targetFile}\` doğrudan güncellendi (${bytes} bytes, ~${Math.round(durationMs / 1000)}s).\n\nKod editöre yansıtıldı.`,
+                content: `**Vibe Coding Applied!**\n\n\`${targetFile}\` doğrudan güncellendi (${bytes} bytes, ~${Math.round(durationMs / 1000)}s).\n\nKod editöre yansıtıldı.`,
               },
             ]);
           } else if (data.type === "vibe_finish") {
@@ -1617,7 +1602,7 @@ export function App() {
                     ...prev,
                     status: "error",
                     error: data.message,
-                    logs: [...prev.logs, { time: now, text: `✖ Hata: ${data.message}` }],
+                    logs: [...prev.logs, { time: now, text: `[HATA] Hata: ${data.message}` }],
                   }
                 : null
             );
@@ -1638,7 +1623,7 @@ export function App() {
                 ...prev,
                 status: "error",
                 error: "Akış bağlantısı kesildi.",
-                logs: [...prev.logs, { time: new Date().toTimeString().slice(0, 8), text: "✖ Bağlantı kesildi" }],
+                logs: [...prev.logs, { time: new Date().toTimeString().slice(0, 8), text: "[HATA] Bağlantı kesildi" }],
               }
             : null
         );
@@ -1670,6 +1655,25 @@ export function App() {
     setIsWorking(true);
 
     const isQuestion = isConversationalPrompt(userPrompt);
+
+    // Terminal Run / Start Project Intent Detection: "projeyi çalıştır", "projeyi başlat", "run project", "npm start", "bun dev"
+    const isRunIntent = /\b(?:projeyi|projeyi|app[ıi]|uygulamay[ıi]|sunucuyu|server[ıi])?\s*(?:çalıştır|calistir|başlat|baslat|yürüt|koş|run|start|serve|dev)\b/iu.test(userPrompt)
+      || /^(?:bun dev|npm start|npm run dev|yarn dev|vite)$/i.test(userPrompt.trim());
+
+    if (isRunIntent) {
+      setIsTerminalOpen(true);
+      setTerminalHeight(300);
+      setIsWorking(false);
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "🚀 **Geliştirme Sunucusu Başlatılıyor!**\n\nTerminal açıldı ve `bun run dev` komutu çalıştırılıyor...",
+        },
+      ]);
+      handleExecuteTerminal("bun run dev");
+      return;
+    }
 
     if (studioMode === "chat" || isQuestion || currentImages.length > 0) {
       handleChatSubmit(userPrompt, currentImages);
@@ -1929,7 +1933,7 @@ export function App() {
                       {
                         time: now,
                         agent: "Gemma",
-                        text: `✖ Kod sentez hatası: ${Array.isArray(data.errors) ? data.errors.join(" | ") : data.errors}`,
+                        text: `[HATA] Kod sentez hatası: ${Array.isArray(data.errors) ? data.errors.join(" | ") : data.errors}`,
                       },
                     ],
                   }
@@ -1987,7 +1991,7 @@ export function App() {
                       {
                         time: now,
                         agent: "Aegis",
-                        text: `${data.gate.gateName}: ${data.gate.passed ? "✔ PASS" : "✖ FAIL"} (${data.gate.durationMs}ms)`,
+                        text: `${data.gate.gateName}: ${data.gate.passed ? "[PASS]" : "[FAIL]"} (${data.gate.durationMs}ms)`,
                       },
                     ],
                   }
@@ -2072,7 +2076,7 @@ export function App() {
                   {
                     time: new Date().toTimeString().slice(0, 8),
                     agent: "System",
-                    text: "⚠ Sunucu bağlantısı kesildi veya zaman aşımına uğradı.",
+                    text: "[UYARI] Sunucu bağlantısı kesildi veya zaman aşımına uğradı.",
                   },
                 ],
               }
@@ -2104,12 +2108,147 @@ export function App() {
         <div key={node.path}>
           <div
             className="tree-node"
-            style={{ paddingLeft: `${level * 12 + 6}px` }}
+            style={{
+              paddingLeft: `${level * 12 + 6}px`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              paddingRight: "6px",
+            }}
             onClick={() => toggleFolder(node.path)}
           >
-            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-            <Folder size={14} color="#8b5cf6" />
-            <span>{node.name}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, overflow: "hidden", textOverflow: "ellipsis" }}>
+              {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+              <Folder size={14} color="#8b5cf6" />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{node.name}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
+              <button
+                type="button"
+                className="tree-context-pin"
+                title="Bu klasör içinde yeni dosya oluştur"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  const filename = prompt(`"${node.path}" içine dosya adı (örn: MyComponent.tsx):`);
+                  if (!filename) return;
+                  const fullRel = `${node.path}/${filename}`.replace(/\\/g, "/");
+                  try {
+                    const res = await fetch(`${API_BASE}/file`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ path: fullRel, content: "// " + fullRel + "\n" }),
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setExpandedFolders((prev) => new Set([...prev, node.path]));
+                      handleOpenFile(fullRel);
+                      fetch(`${API_BASE}/workspace`)
+                        .then((r) => r.json())
+                        .then((d) => setFileTree(d.tree));
+                    } else {
+                      alert("Dosya oluşturulamadı: " + data.error);
+                    }
+                  } catch (err: any) {
+                    alert("Hata: " + err.message);
+                  }
+                }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  padding: "2px 3px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  opacity: 0.35,
+                  transition: "all 0.15s ease",
+                }}
+              >
+                <FilePlus size={11} color="var(--text-muted)" />
+              </button>
+              <button
+                type="button"
+                className="tree-context-pin"
+                title="Bu klasör içinde alt klasör oluştur"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  const foldername = prompt(`"${node.path}" içine yeni alt klasör adı:`);
+                  if (!foldername) return;
+                  const fullRel = `${node.path}/${foldername}`.replace(/\\/g, "/");
+                  try {
+                    const res = await fetch(`${API_BASE}/directory`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ path: fullRel }),
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setExpandedFolders((prev) => new Set([...prev, node.path, fullRel]));
+                      fetch(`${API_BASE}/workspace`)
+                        .then((r) => r.json())
+                        .then((d) => setFileTree(d.tree));
+                    } else {
+                      alert("Klasör oluşturulamadı: " + data.error);
+                    }
+                  } catch (err: any) {
+                    alert("Hata: " + err.message);
+                  }
+                }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  padding: "2px 3px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  opacity: 0.35,
+                  transition: "all 0.15s ease",
+                }}
+              >
+                <FolderPlus size={11} color="var(--text-muted)" />
+              </button>
+              <button
+                type="button"
+                className="tree-delete-btn"
+                title="Klasörü ve İçeriğini Sil"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  if (!confirm(`"${node.name}" klasörünü ve içindeki TÜM dosyaları silmek istediğinizden emin misiniz?`)) return;
+                  try {
+                    const res = await fetch(`${API_BASE}/file?path=${encodeURIComponent(node.path)}`, {
+                      method: "DELETE",
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      // Eğer silinen klasörün altındaki açık dosya varsa kapat
+                      setOpenFiles((prev) => prev.filter((f) => !f.path.startsWith(node.path)));
+                      if (activeFilePath.startsWith(node.path)) {
+                        setActiveFilePath("");
+                        setEditorContent("");
+                      }
+                      fetch(`${API_BASE}/workspace`)
+                        .then((r) => r.json())
+                        .then((d) => setFileTree(d.tree));
+                    } else {
+                      alert("Klasör silinemedi: " + data.error);
+                    }
+                  } catch (err: any) {
+                    alert("Silme hatası: " + err.message);
+                  }
+                }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  padding: "2px 3px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  opacity: 0.35,
+                  transition: "all 0.15s ease",
+                }}
+              >
+                <Trash2 size={11} color="#ef4444" />
+              </button>
+            </div>
           </div>
           {isExpanded && node.children && node.children.map((child) => renderTreeNode(child, level + 1))}
         </div>
@@ -2135,28 +2274,73 @@ export function App() {
           <FileCode size={13} color={node.name.endsWith(".tsx") ? "#38bdf8" : "#94a3b8"} />
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{node.name}</span>
         </div>
-        <button
-          type="button"
-          className="tree-context-pin"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleContextFile(node.path);
-          }}
-          title={isContext ? "Bağlamdan (Context) çıkar" : "AI Bağlamına (Context) ekle"}
-          style={{
-            background: isContext ? "rgba(16, 185, 129, 0.2)" : "transparent",
-            border: isContext ? "1px solid rgba(16, 185, 129, 0.4)" : "none",
-            borderRadius: "3px",
-            padding: "2px 4px",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            opacity: isContext ? 1 : 0.4,
-            transition: "all 0.15s ease",
-          }}
-        >
-          <Paperclip size={11} color={isContext ? "#10b981" : "var(--text-muted)"} />
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
+          <button
+            type="button"
+            className="tree-context-pin"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleContextFile(node.path);
+            }}
+            title={isContext ? "Bağlamdan (Context) çıkar" : "AI Bağlamına (Context) ekle"}
+            style={{
+              background: isContext ? "rgba(16, 185, 129, 0.2)" : "transparent",
+              border: isContext ? "1px solid rgba(16, 185, 129, 0.4)" : "none",
+              borderRadius: "3px",
+              padding: "2px 4px",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              opacity: isContext ? 1 : 0.4,
+              transition: "all 0.15s ease",
+            }}
+          >
+            <Paperclip size={11} color={isContext ? "#10b981" : "var(--text-muted)"} />
+          </button>
+          <button
+            type="button"
+            className="tree-delete-btn"
+            onClick={async (e) => {
+              e.stopPropagation();
+              if (!confirm(`"${node.name}" dosyasını silmek istediğinizden emin misiniz?`)) return;
+              try {
+                const res = await fetch(`${API_BASE}/file?path=${encodeURIComponent(node.path)}`, {
+                  method: "DELETE",
+                });
+                const data = await res.json();
+                if (data.success) {
+                  if (activeFilePath === node.path) {
+                    setActiveFilePath("");
+                    setEditorContent("");
+                  }
+                  setOpenFiles((prev) => prev.filter((f) => f.path !== node.path));
+                  fetch(`${API_BASE}/workspace`)
+                    .then((r) => r.json())
+                    .then((d) => setFileTree(d.tree));
+                } else {
+                  alert("Dosya silinemedi: " + data.error);
+                }
+              } catch (err: any) {
+                alert("Silme hatası: " + err.message);
+              }
+            }}
+            title="Dosyayı Sil"
+            style={{
+              background: "transparent",
+              border: "none",
+              padding: "2px 4px",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              opacity: 0.3,
+              transition: "all 0.15s ease",
+            }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.3")}
+          >
+            <Trash2 size={11} color="#ef4444" />
+          </button>
+        </div>
       </div>
     );
   };
@@ -2171,45 +2355,37 @@ export function App() {
             <span>METAFRAME</span>
           </div>
           <span className="badge-tag">STUDIO</span>
-          <div className="workspace-pill" title={targetRepo}>
+          <div
+            className="workspace-pill"
+            title={`Çalışma Dizini: ${targetRepo}\n(Değiştirmek veya yeni React/Vite projesi oluşturmak için tıklayın)`}
+            onClick={async () => {
+              const newPath = prompt("Çalışma dizini yolu girin veya yeni bir proje yolu belirtin:", targetRepo);
+              if (!newPath || newPath === targetRepo) return;
+              try {
+                const res = await fetch(`${API_BASE}/workspace/set`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ path: newPath }),
+                });
+                const data = await res.json();
+                if (data.success) {
+                  setTargetRepo(data.targetRepo);
+                  setTerminalCwd(data.targetRepo);
+                  fetch(`${API_BASE}/workspace`)
+                    .then((r) => r.json())
+                    .then((d) => setFileTree(d.tree));
+                } else {
+                  alert("Geçersiz dizin: " + data.error);
+                }
+              } catch (err: any) {
+                alert("Hata: " + err.message);
+              }
+            }}
+            style={{ cursor: "pointer" }}
+          >
             <Folder size={12} />
             <span>{(targetRepo || "").split(/[\\/]/).pop() || "workspace"}</span>
           </div>
-        </div>
-
-        {/* Cyber Operation Mode Switcher */}
-        <div className="mode-selector-dock">
-          {(Object.values(STUDIO_MODES) as ModeConfig[]).map((m) => {
-            const Icon =
-              m.id === "vibe"
-                ? Headphones
-                : m.id === "engineering"
-                ? Shield
-                : m.id === "mimar"
-                ? Compass
-                : m.id === "autonomous"
-                ? Bot
-                : Bug;
-            const isActive = studioMode === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                className={`mode-pill-btn ${isActive ? "active" : ""}`}
-                style={{
-                  borderColor: isActive ? m.color : "transparent",
-                  color: isActive ? "#fff" : "var(--text-muted)",
-                  background: isActive ? m.glow : "transparent",
-                  boxShadow: isActive ? `0 0 10px ${m.glow}` : "none",
-                }}
-                onClick={() => handleSelectMode(m.id)}
-                title={`${m.name} Modu: ${m.tagline}`}
-              >
-                <Icon size={12} color={isActive ? m.color : "var(--text-dim)"} />
-                <span>{m.name}</span>
-              </button>
-            );
-          })}
         </div>
 
         {/* 6-Gate Status Pills */}
@@ -2250,6 +2426,15 @@ export function App() {
             <Zap size={13} color="#f59e0b" />
             <span>Index AST</span>
           </button>
+          <button
+            className="btn-hud"
+            onClick={() => setShowAiSettingsModal(true)}
+            title="BYOK: AI Sağlayıcı ve Model Ayarları"
+            style={{ color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.3)" }}
+          >
+            <Cpu size={13} color="#38bdf8" />
+            <span>AI: {aiProvider}</span>
+          </button>
           <button className="btn-hud primary" onClick={handleRunVerify} disabled={isWorking}>
             <Shield size={13} />
             <span>Verify (6-Gate)</span>
@@ -2261,9 +2446,73 @@ export function App() {
       <div className={`main-workspace ${isResizing ? `resizing-active resizing-${isResizing}` : ""}`}>
         {/* Left Sidebar: File Tree & Radar */}
         <aside ref={sidebarPanelRef} className="sidebar" style={{ width: sidebarWidth }}>
-          <div className="sidebar-header">
-            <span>Explorer</span>
-            <span style={{ fontSize: "10px", color: "var(--accent)" }}>AST Live</span>
+          <div className="sidebar-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <span>Explorer</span>
+              <span style={{ fontSize: "10px", color: "var(--accent)" }}>AST Live</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+              <button
+                type="button"
+                className="btn-icon"
+                title="Yeni Dosya Oluştur"
+                onClick={async () => {
+                  const filename = prompt("Oluşturulacak dosya yolu (örn: src/components/Test.tsx):");
+                  if (!filename) return;
+                  try {
+                    const res = await fetch(`${API_BASE}/file`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ path: filename, content: "// " + filename + "\n" }),
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      handleOpenFile(filename);
+                      fetch(`${API_BASE}/workspace`)
+                        .then((r) => r.json())
+                        .then((d) => setFileTree(d.tree));
+                    } else {
+                      alert("Dosya oluşturulamadı: " + data.error);
+                    }
+                  } catch (e: any) {
+                    alert("Hata: " + e.message);
+                  }
+                }}
+                style={{ background: "transparent", border: "none", color: "var(--text-muted)", cursor: "pointer", padding: "2px" }}
+              >
+                <FilePlus size={13} />
+              </button>
+              <button
+                type="button"
+                className="btn-icon"
+                title="Yeni Klasör Oluştur"
+                onClick={async () => {
+                  const foldername = prompt("Oluşturulacak klasör yolu (örn: src/components):");
+                  if (!foldername) return;
+                  try {
+                    const res = await fetch(`${API_BASE}/directory`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ path: foldername }),
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setExpandedFolders((prev) => new Set([...prev, foldername]));
+                      fetch(`${API_BASE}/workspace`)
+                        .then((r) => r.json())
+                        .then((d) => setFileTree(d.tree));
+                    } else {
+                      alert("Klasör oluşturulamadı: " + data.error);
+                    }
+                  } catch (e: any) {
+                    alert("Hata: " + e.message);
+                  }
+                }}
+                style={{ background: "transparent", border: "none", color: "var(--text-muted)", cursor: "pointer", padding: "2px" }}
+              >
+                <FolderPlus size={13} />
+              </button>
+            </div>
           </div>
           <div className="file-tree">{fileTree.map((node) => renderTreeNode(node))}</div>
 
@@ -2341,7 +2590,7 @@ export function App() {
                   }}
                 >
                   <Paperclip size={11} color={contextFiles.includes(activeFilePath) ? "#10b981" : "var(--text-muted)"} />
-                  <span>{contextFiles.includes(activeFilePath) ? "Bağlamda ✓" : "Context'e Ekle"}</span>
+                  <span>{contextFiles.includes(activeFilePath) ? "Bağlamda [Seçili]" : "Context'e Ekle"}</span>
                 </button>
                 <button
                   onClick={() => setEditorMode("code")}
@@ -2496,8 +2745,10 @@ export function App() {
 
                 {/* Quick command pills */}
                 <div className="terminal-quick-actions">
+                  <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("bun create vite . --template react-ts")}>init react-ts</button>
+                  <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("bun install")}>bun install</button>
+                  <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("bun run dev")}>bun dev</button>
                   <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("git status")}>git status</button>
-                  <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("bun test")}>bun test</button>
                   <button className="quick-cmd-btn" onClick={() => handleExecuteTerminal("dir")}>dir</button>
                 </div>
 
@@ -2553,7 +2804,7 @@ export function App() {
                 ))}
                 {isExecutingCmd && (
                   <div className="terminal-running-indicator">
-                    <span className="terminal-spinner">⚡</span> Running command...
+                    <span className="terminal-spinner">•</span> Running command...
                   </div>
                 )}
                 <div ref={terminalEndRef} />
@@ -2617,11 +2868,11 @@ export function App() {
                     title="Kaydet ve Doğrulama Kapılarını Çalıştır (Ctrl+S)"
                   >
                     {saveStatus === "saving"
-                      ? "⏳ Kaydediliyor..."
+                      ? "Kaydediliyor..."
                       : saveStatus === "saved"
-                      ? "✔ Kaydedildi (Ctrl+S)"
+                      ? "Kaydedildi (Ctrl+S)"
                       : saveStatus === "error"
-                      ? "✖ Hata!"
+                      ? "Hata!"
                       : "Save & Test (Ctrl+S)"}
                   </span>
                 </>
@@ -2701,7 +2952,7 @@ export function App() {
             {chatMessages.map((msg, idx) => (
               <div key={idx} className={`agent-bubble ${msg.role}`}>
                 <div style={{ fontSize: "10px", fontWeight: 700, color: msg.role === "user" ? "var(--accent)" : "#10b981", marginBottom: 6 }}>
-                  {msg.role === "user" ? "YOU" : "QWEN3 8B · SOHBET"}
+                  {msg.role === "user" ? "YOU" : `${(aiModel || aiProvider || "AI").toUpperCase()} · SOHBET`}
                 </div>
                 {msg.role === "user" ? (
                   <div>
@@ -2732,7 +2983,7 @@ export function App() {
               <div className="agent-bubble assistant streaming" style={{ borderLeft: "3px solid #10b981", background: "rgba(16, 185, 129, 0.08)" }}>
                 <div style={{ fontSize: "10px", fontWeight: 700, color: "#10b981", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
                   <span className="vibe-pulse-indicator" style={{ background: "#10b981" }} />
-                  <span>QWEN3 8B · YAZIYOR...</span>
+                  <span>{`${(aiModel || aiProvider || "AI").toUpperCase()} · YAZIYOR...`}</span>
                 </div>
                 <MarkdownRenderer content={chatStreamingText || "Düşünüyor..."} />
               </div>
@@ -2744,15 +2995,15 @@ export function App() {
                 <div className="vibe-header">
                   <div className="vibe-title">
                     <span className="vibe-pulse-indicator" />
-                    <span>⚡ Vibe Coding · Doğrudan Kod Sentezi</span>
+                    <span>Vibe Coding · Doğrudan Kod Sentezi</span>
                   </div>
                   <div className="vibe-target-pill">
-                    <span>🎯 {vibeSession.targetFile}</span>
+                    <span>TARGET: {vibeSession.targetFile}</span>
                   </div>
                 </div>
 
                 <div style={{ fontSize: "11px", color: "var(--text-muted)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span>{vibeSession.status === "generating" ? "⚡ Groq LPU ile canlı kod akışı (~500 tok/s)..." : vibeSession.status === "applied" ? "✔ Kod doğrudan diske ve editöre uygulandı" : "Hazır"}</span>
+                  <span>{vibeSession.status === "generating" ? "Groq LPU ile canlı kod akışı (~500 tok/s)..." : vibeSession.status === "applied" ? "[OK] Kod doğrudan diske ve editöre uygulandı" : "Hazır"}</span>
                   {vibeSession.tokenCount > 0 && (
                     <span style={{ fontFamily: "JetBrains Mono", color: "#ec4899", fontWeight: 700 }}>
                       {vibeSession.tokenCount} tokens {vibeSession.durationMs ? `(${Math.round(vibeSession.durationMs / 1000)}s)` : ""}
@@ -3036,13 +3287,13 @@ export function App() {
                               <div className="inspector-title">Trade-offs & Consequences</div>
                               {Array.isArray(activeWorkflow.adr.consequences.positive) && activeWorkflow.adr.consequences.positive.map((p: string, idx: number) => (
                                 <div key={idx} style={{ color: "#34d399", display: "flex", gap: 6, fontSize: "11px" }}>
-                                  <span>✔</span>
+                                  <span>[OK]</span>
                                   <span>{p}</span>
                                 </div>
                               ))}
                               {Array.isArray(activeWorkflow.adr.consequences.risks) && activeWorkflow.adr.consequences.risks.map((r: string, idx: number) => (
                                 <div key={idx} style={{ color: "#f59e0b", display: "flex", gap: 6, fontSize: "11px" }}>
-                                  <span>⚠</span>
+                                  <span>[!]</span>
                                   <span>{r}</span>
                                 </div>
                               ))}
@@ -3172,7 +3423,7 @@ export function App() {
                         ) : (
                           <Cpu size={14} color="var(--text-dim)" />
                         )}
-                        <span>5. Groq LPU · Live Code Generation (qwen3.8-27b)</span>
+                        <span>5. AI Engine · Live Code Generation ({aiModel || aiProvider})</span>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         {activeWorkflow.execution && Array.isArray(activeWorkflow.execution.executedSteps) && (
@@ -3188,7 +3439,7 @@ export function App() {
                         {activeWorkflow.execution && Array.isArray(activeWorkflow.execution.executedSteps) ? (
                           <div>
                             <div style={{ color: "#34d399", fontWeight: 600, marginBottom: 4 }}>
-                              ✔ Successfully written to workspace disk:
+                              Successfully written to workspace disk:
                             </div>
                             {activeWorkflow.execution.executedSteps.map((st: any, idx: number) => {
                               const file = st.filePath || st.targetFile || st.step?.targetFile || "";
@@ -3417,7 +3668,7 @@ export function App() {
                 {/* Error Banner if workflow failed */}
                 {activeWorkflow.error && (
                   <div style={{ color: "#ef4444", fontSize: "11px", padding: "8px", background: "rgba(239, 68, 68, 0.1)", borderRadius: "6px" }}>
-                    ⚠ Error: {activeWorkflow.error}
+                    Error: {activeWorkflow.error}
                   </div>
                 )}
               </div>
@@ -3454,7 +3705,7 @@ export function App() {
                   onClick={() => setCopilotPrompt(sug)}
                   title="Click to fill prompt"
                 >
-                  ⚡ {sug}
+                  {sug}
                 </button>
               ))}
             </div>
@@ -3498,7 +3749,7 @@ export function App() {
                   </label>
                 </div>
                 <span style={{ fontSize: "10px", color: autoCodeWrite ? "#38bdf8" : "var(--text-dim)" }}>
-                  {autoCodeWrite ? "⚡ Auto-Modify Active" : "📋 Plan Only"}
+                  {autoCodeWrite ? "Auto-Modify Active" : "Plan Only"}
                 </span>
               </div>
             )}
@@ -3619,7 +3870,7 @@ export function App() {
               {atMentionQuery !== null && atMentionMatches.length > 0 && (
                 <div className="at-mention-popup">
                   <div className="at-mention-header">
-                    <span>📎 Bağlama Ekle (@{atMentionQuery})</span>
+                    <span>Bağlama Ekle (@{atMentionQuery})</span>
                     <span style={{ fontSize: "9px", opacity: 0.7 }}>Tab veya Tıkla</span>
                   </div>
                   {atMentionMatches.map((filePath) => (
@@ -3820,6 +4071,269 @@ export function App() {
                 }}
               >
                 Tamam
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* BYOK Multi-Provider AI Settings Modal */}
+      {showAiSettingsModal && (
+        <div className="context-modal-overlay" onClick={() => setShowAiSettingsModal(false)}>
+          <div className="context-modal" style={{ maxWidth: "560px" }} onClick={(e) => e.stopPropagation()}>
+            <div className="context-modal-header">
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <Cpu size={16} color="#38bdf8" />
+                <span style={{ fontWeight: 700, color: "#fff", fontSize: "13px" }}>BYOK: AI Sağlayıcı ve Model Ayarları</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAiSettingsModal(false)}
+                className="modal-close-btn"
+                style={{ background: "transparent", border: "none", color: "var(--text-muted)", cursor: "pointer" }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              {/* Provider Selection */}
+              <div>
+                <label style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>
+                  SAĞLAYICI (PROVIDER)
+                </label>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+                  {[
+                    { id: "gemini", name: "Google Gemini" },
+                    { id: "groq", name: "Groq (LPU)" },
+                    { id: "claude", name: "Anthropic Claude" },
+                    { id: "openai", name: "OpenAI" },
+                    { id: "deepseek", name: "DeepSeek" },
+                    { id: "openrouter", name: "OpenRouter" },
+                    { id: "ollama", name: "Ollama (Yerel/GPU)" },
+                    { id: "lmstudio", name: "LM Studio (Yerel/GPU)" },
+                    { id: "custom", name: "Custom / Proxy" },
+                  ].map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setAiProvider(p.id);
+                        setLiveModels([]);
+                        setAiSaveMsg(null);
+                      }}
+                      style={{
+                        padding: "8px 6px",
+                        fontSize: "11px",
+                        borderRadius: "6px",
+                        border: aiProvider === p.id ? "1px solid #38bdf8" : "1px solid var(--border)",
+                        background: aiProvider === p.id ? "rgba(56, 189, 248, 0.15)" : "rgba(255, 255, 255, 0.03)",
+                        color: aiProvider === p.id ? "#38bdf8" : "var(--text-dim)",
+                        fontWeight: aiProvider === p.id ? 700 : 500,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* API Key */}
+              {aiProvider !== "ollama" && aiProvider !== "lmstudio" && (
+                <div>
+                  <label style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>
+                    API ANAHTARI (API KEY)
+                  </label>
+                  <input
+                    type="password"
+                    value={aiApiKey}
+                    onChange={(e) => setAiApiKey(e.target.value)}
+                    placeholder="API anahtarınızı buraya girin (şifreli/yerel saklanır)..."
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      background: "rgba(0, 0, 0, 0.4)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "6px",
+                      color: "#fff",
+                      fontSize: "12px",
+                      boxSizing: "border-box",
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* Custom Base URL (if custom, ollama, or lmstudio) */}
+              {(aiProvider === "custom" || aiProvider === "ollama" || aiProvider === "lmstudio") && (
+                <div>
+                  <label style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>
+                    ÖZEL UÇ NOKTA (BASE URL)
+                  </label>
+                  <input
+                    type="text"
+                    value={aiBaseUrl}
+                    onChange={(e) => setAiBaseUrl(e.target.value)}
+                    placeholder={
+                      aiProvider === "ollama"
+                        ? "http://localhost:11434"
+                        : aiProvider === "lmstudio"
+                        ? "http://127.0.0.1:1234/v1"
+                        : "https://api.your-proxy.com/v1"
+                    }
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      background: "rgba(0, 0, 0, 0.4)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "6px",
+                      color: "#fff",
+                      fontSize: "12px",
+                      boxSizing: "border-box",
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* Model Name Input & Live Fetch */}
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+                  <label style={{ fontSize: "11px", color: "var(--text-muted)" }}>
+                    MODEL ADI (SERBEST METİN VEYA LİSTEDEN SEÇİN)
+                  </label>
+                  <button
+                    type="button"
+                    disabled={isFetchingModels}
+                    onClick={async () => {
+                      setIsFetchingModels(true);
+                      setAiSaveMsg(null);
+                      try {
+                        const res = await fetch("http://localhost:5180/api/ai/fetch-models", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            provider: aiProvider,
+                            apiKey: aiApiKey,
+                            baseUrl: aiBaseUrl,
+                          }),
+                        });
+                        const data = await res.json();
+                        if (data.success && data.models?.length) {
+                          setLiveModels(data.models);
+                          setAiSaveMsg(`${data.models.length} canlı model başarıyla getirildi!`);
+                        } else {
+                          setAiSaveMsg(`Hata: ${data.error || "Model bulunamadı"}`);
+                        }
+                      } catch (err: any) {
+                        setAiSaveMsg(`Hata: ${err.message}`);
+                      } finally {
+                        setIsFetchingModels(false);
+                      }
+                    }}
+                    style={{
+                      background: "transparent",
+                      border: "1px solid #38bdf8",
+                      color: "#38bdf8",
+                      fontSize: "10px",
+                      padding: "2px 8px",
+                      borderRadius: "4px",
+                      cursor: "pointer",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {isFetchingModels ? "Taranıyor..." : "Canlı Modelleri Çek"}
+                  </button>
+                </div>
+
+                <input
+                  type="text"
+                  value={aiModel}
+                  onChange={(e) => setAiModel(e.target.value)}
+                  placeholder="İstediğiniz güncel model adını buraya yazın..."
+                  style={{
+                    width: "100%",
+                    padding: "8px 10px",
+                    background: "rgba(0, 0, 0, 0.4)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "6px",
+                    color: "#38bdf8",
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    boxSizing: "border-box",
+                  }}
+                />
+
+                {/* Live Model Chips */}
+                {liveModels.length > 0 && (
+                  <div style={{ marginTop: "8px", maxHeight: "120px", overflowY: "auto", display: "flex", flexWrap: "wrap", gap: "4px" }}>
+                    {liveModels.map((m) => (
+                      <span
+                        key={m}
+                        onClick={() => setAiModel(m)}
+                        style={{
+                          fontSize: "10px",
+                          padding: "3px 8px",
+                          borderRadius: "4px",
+                          background: aiModel === m ? "#38bdf8" : "rgba(255, 255, 255, 0.05)",
+                          color: aiModel === m ? "#000" : "var(--text-dim)",
+                          cursor: "pointer",
+                          fontWeight: aiModel === m ? 700 : 400,
+                          border: "1px solid var(--border)",
+                        }}
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {aiSaveMsg && (
+                <div style={{ fontSize: "11px", color: aiSaveMsg.startsWith("Hata") ? "#ef4444" : "#10b981" }}>
+                  {aiSaveMsg}
+                </div>
+              )}
+            </div>
+
+            <div className="context-modal-footer">
+              <span style={{ fontSize: "11px", color: "var(--text-dim)" }}>
+                Aktif: {aiProvider} ({aiModel})
+              </span>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    const res = await fetch("http://localhost:5180/api/ai/config", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        provider: aiProvider,
+                        model: aiModel,
+                        apiKey: aiApiKey,
+                        baseUrl: aiBaseUrl,
+                      }),
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setAiSaveMsg("Ayarlar başarıyla kaydedildi!");
+                      setTimeout(() => setShowAiSettingsModal(false), 800);
+                    }
+                  } catch (e: any) {
+                    setAiSaveMsg("Kaydetme hatası: " + e.message);
+                  }
+                }}
+                className="btn-hud"
+                style={{
+                  background: "#38bdf8",
+                  color: "#000",
+                  border: "none",
+                  fontWeight: 700,
+                  padding: "6px 16px",
+                  borderRadius: "4px",
+                  cursor: "pointer",
+                }}
+              >
+                Ayarları Kaydet
               </button>
             </div>
           </div>

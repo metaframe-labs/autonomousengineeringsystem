@@ -44,7 +44,7 @@ export class SmartCodeIntegrator {
         success: false,
         finalCode: rawExisting,
         mode: "rejected",
-        reason: `⚠️ Yer Tutucu Engellendi: Kod bloğunda '${placeholder.match}' yer tutucusu tespit edildi. Bu kodu uygulamak dosyadaki mevcut gerçek kodların (JSX, fonksiyonlar, menüler) silinmesine yol açardı. Orijinal dosya korundu. Lütfen AI'dan kodu 'yer tutucu olmadan, baştan sona eksiksiz' üretmesini isteyin.`,
+        reason: `[WARN] Yer Tutucu Engellendi: Kod bloğunda '${placeholder.match}' yer tutucusu tespit edildi. Bu kodu uygulamak dosyadaki mevcut gerçek kodların (JSX, fonksiyonlar, menüler) silinmesine yol açardı. Orijinal dosya korundu. Lütfen AI'dan kodu 'yer tutucu olmadan, baştan sona eksiksiz' üretmesini isteyin.`,
         linesBefore: existingLines,
         linesAfter: existingLines,
       };

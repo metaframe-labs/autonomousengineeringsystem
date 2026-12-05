@@ -286,18 +286,18 @@ export class SharedLLMClient {
         const nextCandidate = groqCandidates.find((m) => !attemptedModels.has(m));
 
         if (nextCandidate) {
-          this.notifyStatus(`⚡ Groq TPM aşıldı. ${nextCandidate} motoruna devredildi...`, nextCandidate);
+          this.notifyStatus(`[FALLBACK] Groq TPM aşıldı. ${nextCandidate} motoruna devredildi...`, nextCandidate);
           return await this.callOpenAICompatible(messages, 0, nextCandidate, onToken, attemptedModels);
         }
 
         // If all Groq cloud models exhausted, switch directly to local RTX 5060 Ti GPU (80 tok/s)
         if (await this.isOllamaAlive()) {
-          this.notifyStatus(`⚡ Tüm Groq kotaları tükendi. Yerel GPU motoruna (Ollama Qwen3 8B) devredildi...`, "qwen3:8b-q4_K_M");
+          this.notifyStatus(`[FALLBACK] Tüm Groq kotaları tükendi. Yerel GPU motoruna (Ollama Qwen3 8B) devredildi...`, "qwen3:8b-q4_K_M");
           return this.callOllama(messages, "qwen3:8b-q4_K_M");
         }
 
         if (retryCount < 1) {
-          this.notifyStatus(`⏳ Groq TPM limiti: ${waitSec}s bekleniyor...`, modelToUse, true);
+          this.notifyStatus(`[WAIT] Groq TPM limiti: ${waitSec}s bekleniyor...`, modelToUse, true);
           await new Promise((r) => setTimeout(r, waitSec * 1000));
           return this.callOpenAICompatible(messages, retryCount + 1, modelToUse, onToken, attemptedModels);
         }
@@ -318,7 +318,7 @@ export class SharedLLMClient {
     } catch (err: any) {
       console.warn(`[SharedLLMClient] API error: ${err.message}`);
       if (await this.isOllamaAlive()) {
-        this.notifyStatus(`⚡ Hata sonrası Yerel GPU motoruna devredildi...`, "qwen3:8b-q4_K_M");
+        this.notifyStatus(`[FALLBACK] Hata sonrası Yerel GPU motoruna devredildi...`, "qwen3:8b-q4_K_M");
         return this.callOllama(messages, "qwen3:8b-q4_K_M");
       }
       return "";
@@ -370,7 +370,7 @@ export class SharedLLMClient {
 
         if (nextCandidate) {
           this.notifyStatus(
-            `⚡ Groq TPM aşıldı (${waitSec}s bekleme). Kesintisiz akış için ${nextCandidate} motoruna devredildi...`,
+            `[FALLBACK] Groq TPM aşıldı (${waitSec}s bekleme). Kesintisiz akış için ${nextCandidate} motoruna devredildi...`,
             nextCandidate
           );
           return await this.callOpenAICompatibleStream(messages, onToken, 0, nextCandidate, attemptedModels, maxTokens);
@@ -378,13 +378,13 @@ export class SharedLLMClient {
 
         // If all Groq models hit rate limits, seamlessly hand off to local GPU (unlimited tokens, 80 tok/s)
         if (await this.isOllamaAlive()) {
-          this.notifyStatus(`⚡ Tüm Groq kotaları tükendi. Kesintisiz akış için Yerel GPU motoruna (Ollama Qwen3 8B) devredildi...`, "qwen3:8b-q4_K_M");
+          this.notifyStatus(`[FALLBACK] Tüm Groq kotaları tükendi. Kesintisiz akış için Yerel GPU motoruna (Ollama Qwen3 8B) devredildi...`, "qwen3:8b-q4_K_M");
           return this.callOllamaStream(messages, onToken, "qwen3:8b-q4_K_M", maxTokens);
         }
 
         // Fallback: wait out rate limit only if no local GPU available
         if (retryCount < 1) {
-          this.notifyStatus(`⏳ Groq kotaları bekleniyor (${waitSec}s)...`, modelToUse, true);
+          this.notifyStatus(`[WAIT] Groq kotaları bekleniyor (${waitSec}s)...`, modelToUse, true);
           await new Promise((r) => setTimeout(r, waitSec * 1000));
           return this.callOpenAICompatibleStream(messages, onToken, retryCount + 1, modelToUse, attemptedModels, maxTokens);
         }
@@ -436,7 +436,7 @@ export class SharedLLMClient {
 
       // Try local GPU stream before falling back to non-streaming
       if (await this.isOllamaAlive()) {
-        this.notifyStatus(`⚡ Akış kesintisi sonrası Yerel GPU (Qwen3 8B) ile devam ediliyor...`, "qwen3:8b-q4_K_M");
+        this.notifyStatus(`[FALLBACK] Akış kesintisi sonrası Yerel GPU (Qwen3 8B) ile devam ediliyor...`, "qwen3:8b-q4_K_M");
         return this.callOllamaStream(messages, onToken, "qwen3:8b-q4_K_M");
       }
 
